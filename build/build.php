@@ -239,8 +239,34 @@ foreach ($indexed as $page) {
 }
 \file_put_contents("$dist/sitemap.xml", "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n$entries</urlset>\n");
 
-$robots = $config['indexable'] ? "User-agent: *\nDisallow:\n\nSitemap: $siteUrl/sitemap.xml\n" : "User-agent: *\nDisallow: /\n";
+// robots.txt: open to search engines and to the AI crawlers (training, search and on-demand fetchers); QA stays closed.
+$aiBots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'Bingbot', 'CCBot', 'Meta-ExternalAgent', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User', 'cohere-ai'];
+if ($config['indexable']) {
+    $robots = "User-agent: *\nAllow: /\n\n";
+    foreach ($aiBots as $bot) {
+        $robots .= "User-agent: $bot\nAllow: /\n\n";
+    }
+    $robots .= "Sitemap: $siteUrl/sitemap.xml\n";
+} else {
+    $robots = "User-agent: *\nDisallow: /\n";
+}
 \file_put_contents("$dist/robots.txt", $robots);
+
+// llms.txt: a short, plain-text map of the site for language models (https://llmstxt.org).
+if ($config['indexable']) {
+    $t = static fn (string $id, array $p = [], string $loc = DEFAULT_LOCALE): string => $translator->trans($id, $p, 'web', $loc);
+    $llms = "# Turnario\n\n> " . $t('site.home.description') . "\n\n";
+    $llms .= "Turnario è un'app per iPhone, Android e web che calcola i turni delle turnazioni (Polizia di Stato, Vigili del Fuoco, Carabinieri, Sanità) e tiene il conto di ferie, permessi, straordinari e banche ore. Il calendario è gratuito; Pro è a pagamento con prova gratuita.\n\n## Pagine principali\n\n";
+    $llms .= "- [Home]($siteUrl/): " . $t('site.home.title') . "\n";
+    $llms .= "- [Funzioni]($siteUrl/funzioni): " . $t('site.features_page.description') . "\n";
+    $llms .= "- [Prezzi]($siteUrl/prezzi): " . $t('site.pricing.description', ['%price%' => (string) \number_format($catalog['monthlyAmount'] / 100, 2, ',', '')]) . "\n";
+    $llms .= "- [Supporto e domande frequenti]($siteUrl/supporto): " . $t('site.support.description') . "\n\n## Per corpo\n\n";
+    foreach ($catalog['corps'] as $landing) {
+        $llms .= "- [" . $t($landing['translationPrefix'] . '.title') . "]($siteUrl/turni-{$landing['value']}): " . $t($landing['translationPrefix'] . '.description') . "\n";
+    }
+    $llms .= "\n## Altro\n\n- [Web app]($webAppUrl): accesso all'app web\n- [Privacy]($siteUrl/privacy)\n- [Termini]($siteUrl/terms)\n- [English version]($siteUrl/en/)\n- Contatti: {$config['supportEmail']}\n";
+    \file_put_contents("$dist/llms.txt", $llms);
+}
 
 // Static assets, the custom domain for GitHub Pages and the 404 page.
 (new Filesystem())->mirror("$root/public", $dist);

@@ -3,6 +3,32 @@
 {% block title %}{{ 'site.home.title'|trans({}, 'web', locale) }}{% endblock %}
 {% block description %}{{ 'site.home.description'|trans({}, 'web', locale) }}{% endblock %}
 
+{% block jsonld %}
+    {% set jsonFlags = constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG') %}
+    {% set orgId = site.baseUrl ~ '/#organization' %}
+    <script type="application/ld+json">{{ {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {'@type': 'Organization', '@id': orgId, 'name': 'Turnario', 'url': site.baseUrl ~ '/', 'logo': site.baseUrl ~ '/icon-512.png', 'email': site.supportEmail},
+            {'@type': 'WebSite', '@id': site.baseUrl ~ '/#website', 'url': site.baseUrl ~ '/', 'name': 'Turnario', 'inLanguage': locale, 'publisher': {'@id': orgId}},
+            {
+                '@type': 'SoftwareApplication',
+                'name': 'Turnario',
+                'description': 'site.home.description'|trans({}, 'web', locale),
+                'url': site.baseUrl ~ '/',
+                'applicationCategory': 'LifestyleApplication',
+                'operatingSystem': 'iOS, Android, Web',
+                'inLanguage': locale,
+                'publisher': {'@id': orgId},
+                'offers': [
+                    {'@type': 'Offer', 'name': 'Free', 'price': '0', 'priceCurrency': 'EUR'},
+                    {'@type': 'Offer', 'name': 'Pro', 'price': (monthlyAmount / 100)|number_format(2, '.', ''), 'priceCurrency': 'EUR'},
+                ],
+            },
+        ],
+    }|json_encode(jsonFlags)|raw }}</script>
+{% endblock %}
+
 {% block content %}
     <section class="hero">
         <div class="wrap hero__grid">
