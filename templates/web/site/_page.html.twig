@@ -16,7 +16,22 @@
         {% set canonical = site.baseUrl ~ path(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')) %}
         <link rel="canonical" href="{{ canonical }}">
         <meta property="og:url" content="{{ canonical }}">
-        {% if alternates|default([]) %}{% for alt in alternates %}<link rel="alternate" hreflang="{{ alt.locale }}" href="{{ alt.url }}">{% endfor %}{% endif %}
+        {% if alternates|default([]) %}{% for alt in alternates %}<link rel="alternate" hreflang="{{ alt.locale }}" href="{{ alt.url }}">{% if alt.locale == 'it' %}<link rel="alternate" hreflang="x-default" href="{{ alt.url }}">{% endif %}{% endfor %}<meta property="og:locale:alternate" content="{{ locale == 'it' ? 'en_GB' : 'it_IT' }}">{% endif %}
+        <meta property="og:image" content="{{ site.baseUrl }}/images/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Turnario">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ block('title')|trim }}">
+        <meta name="twitter:description" content="{{ description }}">
+        <meta name="twitter:image" content="{{ site.baseUrl }}/images/og-image.png">
+        {% set jsonFlags = constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG') %}
+        {% set graph = block('jsonld') is defined ? block('jsonld')|trim : '' %}
+        {% if app.request.attributes.get('_route') != 'web_home' %}
+            {% set crumbs = [{'@type': 'ListItem', 'position': 1, 'name': 'Turnario', 'item': site.baseUrl ~ path('web_home')}, {'@type': 'ListItem', 'position': 2, 'name': block('title')|trim, 'item': canonical}] %}
+            <script type="application/ld+json">{{ {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': crumbs}|json_encode(jsonFlags)|raw }}</script>
+        {% endif %}
+        {{ graph|raw }}
     {% endif %}
 {% endblock %}
 

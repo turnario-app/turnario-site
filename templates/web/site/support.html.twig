@@ -3,6 +3,19 @@
 {% block title %}{{ 'site.support.title'|trans({}, 'web', locale) }}{% endblock %}
 {% block description %}{{ 'site.support.description'|trans({}, 'web', locale) }}{% endblock %}
 
+{% block jsonld %}
+    {% set questions = ['free', 'pattern', 'devices', 'import', 'trial', 'cancel', 'payment', 'loyal', 'data', 'delete'] %}
+    <script type="application/ld+json">{{ {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        'mainEntity': questions|map(k => {
+            '@type': 'Question',
+            'name': ('site.faq.' ~ k ~ '.q')|trans({}, 'web', locale),
+            'acceptedAnswer': {'@type': 'Answer', 'text': ('site.faq.' ~ k ~ '.a')|trans({'%days%': constant('App\\Enum\\PremiumPlanEnum::TRIAL_DAYS')}, 'web', locale)},
+        }),
+    }|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG'))|raw }}</script>
+{% endblock %}
+
 {% block content %}
     <section class="hero">
         <div class="wrap">
