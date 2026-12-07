@@ -1,5 +1,8 @@
 {% extends 'web/layout.html.twig' %}
 
+{% block robots %}<meta name="robots" content="index, follow">{% endblock %}
+{% block meta %}{% if site.baseUrl %}<link rel="canonical" href="{{ site.baseUrl }}/privacy">{% endif %}{% endblock %}
+
 {% block title %}Informativa sulla privacy di Turnario{% endblock %}
 
 {% block body %}
