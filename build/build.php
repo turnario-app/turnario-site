@@ -53,9 +53,9 @@ $pages = [
     'web_features' => ['/funzioni', true],
     'web_pricing' => ['/prezzi', true],
     'web_support' => ['/supporto', true],
-    'web_terms' => ['/terms', false],
-    'web_privacy' => ['/privacy', false],
-    'web_cookie' => ['/cookie', false],
+    'web_terms' => ['/terms', true],
+    'web_privacy' => ['/privacy', true],
+    'web_cookie' => ['/cookie', true],
 ];
 // Pages that need the backend (forms with a token, account deletion): always served by the API.
 $dynamicRoutes = [
@@ -231,7 +231,8 @@ $entries = '';
 foreach ($indexed as $page) {
     $base = $unprefixed($page['path']);
     $alternates = '';
-    foreach (LOCALES as $alt) {
+    // Legal texts exist in Italian only: no alternates.
+    foreach (\in_array($page['route'], ['web_terms', 'web_privacy', 'web_cookie'], true) ? [] : LOCALES as $alt) {
         $altPath = $alt === DEFAULT_LOCALE ? $base : ($base === '/' ? '/en/' : '/en' . $base);
         $alternates .= \sprintf('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>', $alt, $siteUrl . $altPath);
     }
