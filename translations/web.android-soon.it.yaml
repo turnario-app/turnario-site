@@ -1,0 +1,28 @@
+# Overrides used while the Google Play app is not published (androidStoreUrl empty in config/*.json).
+site:
+    download:
+        body: 'Turnario è per iPhone e per il web, con lo stesso account e gli stessi dati.'
+    home:
+        description: 'Turnario calcola i turni della tua turnazione e tiene il conto di ferie, permessi, straordinari e banche ore. Per Polizia di Stato, Vigili del Fuoco, Carabinieri e Sanità, su iPhone e web, presto su Android.'
+    features:
+        devices:
+            body: 'Lo stesso account su iPhone e browser, presto su Android. Quello che segni su un dispositivo lo trovi sugli altri.'
+            points:
+                1: 'App per iPhone (presto su Android)'
+    features_page:
+        description: 'Calendario dei turni, ferie e permessi, tipi di attività, banca ore e giorni, report ed export CSV, stima in euro delle attività, app per iPhone e web, presto su Android.'
+    pricing:
+        compare:
+            devices: 'App per iPhone e web, presto su Android'
+    faq:
+        devices:
+            a: "Sì. Accedi con lo stesso account sull'app per iPhone e sull'app web (presto anche su Android) e trovi gli stessi dati ovunque."
+    corps_page:
+        ps:
+            description: 'Il calendario dei turni per la Polizia di Stato con le turnazioni in quinta, in quarta, in terza e continuative. Segna congedo, riposi, recuperi e straordinari. Su iPhone e web, presto su Android.'
+        vvf:
+            description: 'Il calendario dei turni per i Vigili del Fuoco con giorno, notte, smontante e riposo, le sezioni A, B, C e D e il turno di 24 ore. Segna straordinari e boschiva. Su iPhone e web, presto su Android.'
+        cc:
+            description: "Il calendario dei turni per l'Arma dei Carabinieri con la quinta pari e dispari, la quarta e la terza. Segna licenze, riposi, recuperi e straordinari. Su iPhone e web, presto su Android."
+        ts:
+            description: 'Il calendario dei turni per infermieri, OSS e personale sanitario con la turnazione in quinta, mattina, pomeriggio, notte e smonto. Segna ferie, notti e straordinari. Su iPhone e web, presto su Android.'

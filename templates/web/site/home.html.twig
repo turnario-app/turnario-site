@@ -17,7 +17,7 @@
                 'description': 'site.home.description'|trans({}, 'web', locale),
                 'url': site.baseUrl ~ '/',
                 'applicationCategory': 'LifestyleApplication',
-                'operatingSystem': 'iOS, Android, Web',
+                'operatingSystem': site.androidStoreUrl ? 'iOS, Android, Web' : 'iOS, Web',
                 'inLanguage': locale,
                 'publisher': {'@id': orgId},
                 'offers': [

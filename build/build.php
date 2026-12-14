@@ -71,6 +71,10 @@ foreach (LOCALES as $locale) {
     foreach (['web', 'enums'] as $domain) {
         $translator->addResource('yaml', "$root/translations/$domain.$locale.yaml", $locale, $domain);
     }
+    // While the Google Play app is not published (androidStoreUrl empty) the texts say "presto su Android".
+    if (($config['androidStoreUrl'] ?? '') === '') {
+        $translator->addResource('yaml', "$root/translations/web.android-soon.$locale.yaml", $locale, 'web');
+    }
 }
 
 /** What the templates ask of `app.request`: the current route and its parameters. */
@@ -148,7 +152,11 @@ $site = [
 $twig->addGlobal('site', $site);
 $twig->addGlobal('consent', ['categories' => []]);
 
-$plans = $catalog['plans'];
+// The lifetime plan is shown only while "lifetimeOnSale" is true in config/*.json (the sale windows themselves are managed by the API).
+$plans = \array_values(\array_filter(
+    $catalog['plans'],
+    static fn (array $p): bool => $p['code'] !== 'lifetime' || ($config['lifetimeOnSale'] ?? false) === true,
+));
 $context = [
     'features' => \array_map(static fn (string $n): array => ['name' => $n], $catalog['features']),
     'plans' => $plans,
@@ -257,7 +265,7 @@ if ($config['indexable']) {
 if ($config['indexable']) {
     $t = static fn (string $id, array $p = [], string $loc = DEFAULT_LOCALE): string => $translator->trans($id, $p, 'web', $loc);
     $llms = "# Turnario\n\n> " . $t('site.home.description') . "\n\n";
-    $llms .= "Turnario è un'app per iPhone, Android e web che calcola i turni delle turnazioni (Polizia di Stato, Vigili del Fuoco, Carabinieri, Sanità) e tiene il conto di ferie, permessi, straordinari e banche ore. Il calendario è gratuito; Pro è a pagamento con prova gratuita.\n\n## Pagine principali\n\n";
+    $llms .= "Turnario Pro è un'app per iPhone" . ($config['androidStoreUrl'] === '' ? ' e web (Android in arrivo)' : ', Android e web') . " che calcola i turni delle turnazioni (Polizia di Stato, Vigili del Fuoco, Carabinieri, Sanità) e tiene il conto di ferie, permessi, straordinari e banche ore. Il calendario è gratuito; Pro è a pagamento con prova gratuita.\n\n## Pagine principali\n\n";
     $llms .= "- [Home]($siteUrl/): " . $t('site.home.title') . "\n";
     $llms .= "- [Funzioni]($siteUrl/funzioni): " . $t('site.features_page.description') . "\n";
     $llms .= "- [Prezzi]($siteUrl/prezzi): " . $t('site.pricing.description', ['%price%' => (string) \number_format($catalog['monthlyAmount'] / 100, 2, ',', '')]) . "\n";
