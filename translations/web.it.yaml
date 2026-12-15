@@ -402,7 +402,7 @@ site:
     corps_page:
         faq_title: Domande frequenti dei %corps%
         download:
-            title: Scarica Turnario Pro
+            title: Scarica Turnario
             body: Il calendario dei turni è gratis. Prova Pro per %days% giorni senza pagare nulla, poi scegli se continuare.
         ps:
             link: Turni Polizia di Stato

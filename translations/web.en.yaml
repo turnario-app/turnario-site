@@ -402,7 +402,7 @@ site:
     corps_page:
         faq_title: Frequent questions from the %corps%
         download:
-            title: Get Turnario Pro
+            title: Get Turnario
             body: The shift calendar is free. Try Pro free for %days% days, then decide whether to keep it.
         ps:
             link: State Police shifts

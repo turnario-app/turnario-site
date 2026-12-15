@@ -265,7 +265,7 @@ if ($config['indexable']) {
 if ($config['indexable']) {
     $t = static fn (string $id, array $p = [], string $loc = DEFAULT_LOCALE): string => $translator->trans($id, $p, 'web', $loc);
     $llms = "# Turnario\n\n> " . $t('site.home.description') . "\n\n";
-    $llms .= "Turnario Pro è un'app per iPhone" . ($config['androidStoreUrl'] === '' ? ' e web (Android in arrivo)' : ', Android e web') . " che calcola i turni delle turnazioni (Polizia di Stato, Vigili del Fuoco, Carabinieri, Sanità) e tiene il conto di ferie, permessi, straordinari e banche ore. Il calendario è gratuito; Pro è a pagamento con prova gratuita.\n\n## Pagine principali\n\n";
+    $llms .= "Turnario è un'app per iPhone" . ($config['androidStoreUrl'] === '' ? ' e web (Android in arrivo)' : ', Android e web') . " che calcola i turni delle turnazioni (Polizia di Stato, Vigili del Fuoco, Carabinieri, Sanità) e tiene il conto di ferie, permessi, straordinari e banche ore. Il calendario è gratuito; Pro è a pagamento con prova gratuita.\n\n## Pagine principali\n\n";
     $llms .= "- [Home]($siteUrl/): " . $t('site.home.title') . "\n";
     $llms .= "- [Funzioni]($siteUrl/funzioni): " . $t('site.features_page.description') . "\n";
     $llms .= "- [Prezzi]($siteUrl/prezzi): " . $t('site.pricing.description', ['%price%' => (string) \number_format($catalog['monthlyAmount'] / 100, 2, ',', '')]) . "\n";
