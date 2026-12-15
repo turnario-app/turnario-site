@@ -2,7 +2,6 @@
 {% include 'web/_store_badges.html.twig' with {iosStoreUrl: site.iosStoreUrl, androidStoreUrl: site.androidStoreUrl} %}
 {% if not site.iosStoreUrl and not site.androidStoreUrl %}
     <p class="soon">{{ 'site.download.soon'|trans({}, 'web', locale) }}</p>
-    <p class="actions"><a class="button" href="{{ path('web_waitlist') }}#iscriviti">{{ 'site.download.notify_me'|trans({}, 'web', locale) }}</a></p>
 {% endif %}
 {% if site.webAppUrl %}
     <p class="actions">

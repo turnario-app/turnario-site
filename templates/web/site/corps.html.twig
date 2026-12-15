@@ -1,4 +1,4 @@
-{# Landing page of one corps (/turni-…): the words its people search for, the shift patterns ready for them, and where to get the app or join the waiting list. #}
+{# Landing page of one corps (/turni-…): the words its people search for, the shift patterns ready for them, and where to get the app. #}
 {% extends 'web/site/_page.html.twig' %}
 
 {% set prefix = landing.translationPrefix %}
@@ -74,12 +74,12 @@
         </div>
     </section>
 
-    <section class="section" id="lista" aria-labelledby="waitlist-title">
+    <section class="section" id="scarica" aria-labelledby="download-title">
         <div class="wrap">
             <div class="cta">
-                <h2 id="waitlist-title">{{ 'site.corps_page.waitlist.title'|trans({}, 'web', locale) }}</h2>
-                <p>{{ 'site.corps_page.waitlist.body'|trans({'%corps%': corpsName}, 'web', locale) }}</p>
-                <p class="actions"><a class="button" href="{{ path('web_waitlist', {corpo: landing.app.value}) }}#iscriviti">{{ 'site.corps_page.waitlist.button'|trans({}, 'web', locale) }}</a></p>
+                <h2 id="download-title">{{ 'site.corps_page.download.title'|trans({}, 'web', locale) }}</h2>
+                <p>{{ 'site.corps_page.download.body'|trans({'%days%': constant('App\\Enum\\PremiumPlanEnum::TRIAL_DAYS')}, 'web', locale) }}</p>
+                {% include 'web/site/_download.html.twig' %}
             </div>
             <p class="contact"><a href="{{ path('web_features') }}">{{ 'site.home.features.more'|trans({}, 'web', locale) }} ›</a></p>
         </div>

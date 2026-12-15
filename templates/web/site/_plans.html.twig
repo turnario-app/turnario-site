@@ -1,5 +1,5 @@
 {# The three Premium plans read from the catalog of GET /api/plans, the yearly one highlighted with its monthly equivalent and the saving on twelve monthly payments. #}
-<ul class="plans">
+<ul class="plans" style="--plans: {{ plans|length }}">
     {% for plan in plans %}
         {% set best = plan.code == 'yearly' %}
         <li class="plan{% if best %} plan--best{% endif %}">
