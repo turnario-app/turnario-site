@@ -152,10 +152,13 @@ $site = [
 $twig->addGlobal('site', $site);
 $twig->addGlobal('consent', ['categories' => []]);
 
+// LIFETIME_ON_SALE=1|0 (set by the scheduled workflow from GET /api/plans) wins over the config file.
+$lifetimeEnv = \getenv('LIFETIME_ON_SALE');
+$lifetimeOnSale = $lifetimeEnv === false || $lifetimeEnv === '' ? ($config['lifetimeOnSale'] ?? false) === true : $lifetimeEnv === '1';
 // The lifetime plan is shown only while "lifetimeOnSale" is true in config/*.json (the sale windows themselves are managed by the API).
 $plans = \array_values(\array_filter(
     $catalog['plans'],
-    static fn (array $p): bool => $p['code'] !== 'lifetime' || ($config['lifetimeOnSale'] ?? false) === true,
+    static fn (array $p): bool => $p['code'] !== 'lifetime' || $lifetimeOnSale,
 ));
 $context = [
     'features' => \array_map(static fn (string $n): array => ['name' => $n], $catalog['features']),

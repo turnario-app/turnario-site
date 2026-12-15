@@ -2,11 +2,16 @@ name: Deploy site
 
 # Builds the static site and publishes it on GitHub Pages (www.turnario.app, from the CNAME in dist/).
 # Production only: the QA site is built with `php build/build.php --env=qa` and served by the QA service (docs in README).
+#
+# The «Per sempre» plan is shown only while the API has a lifetime window open: every build asks GET /api/plans
+# (public, anonymous) and the scheduled run rebuilds only when the live site disagrees with the API.
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
 
 permissions:
   contents: read
@@ -18,25 +23,52 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.lifetime.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
-      - uses: shivammathur/setup-php@v2
+      - name: Is lifetime on sale? (GET /api/plans)
+        id: lifetime
+        run: |
+          skip=false
+          if plans=$(curl -fsS --retry 3 --retry-delay 10 --max-time 30 https://api.turnario.app/api/plans) \
+            && echo "$plans" | jq -e . >/dev/null; then
+            if echo "$plans" | jq -e 'any(.. | objects; .code? == "lifetime")' >/dev/null; then on=1; else on=0; fi
+            echo "LIFETIME_ON_SALE=$on" >> "$GITHUB_ENV"
+            echo "API says lifetime on sale: $on"
+            if [ "${{ github.event_name }}" = "schedule" ]; then
+              live=0
+              if page=$(curl -fsS --max-time 20 https://www.turnario.app/prezzi) && echo "$page" | grep -q 'class="plan__name">Per sempre'; then live=1; fi
+              echo "Live site shows lifetime: $live"
+              [ "$live" = "$on" ] && skip=true
+            fi
+          else
+            echo "API not reachable or not JSON: keeping the value in config/prod.json"
+            [ "${{ github.event_name }}" = "schedule" ] && skip=true
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+      - if: steps.lifetime.outputs.skip != 'true'
+        uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
           extensions: intl, mbstring
           tools: composer:v2
-      - run: composer install --no-interaction --prefer-dist --no-progress
-      - run: php build/build.php --env=prod
+      - if: steps.lifetime.outputs.skip != 'true'
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - if: steps.lifetime.outputs.skip != 'true'
+        run: php build/build.php --env=prod
       - name: Check the build
+        if: steps.lifetime.outputs.skip != 'true'
         run: |
           test -f dist/index.html && test -f dist/en/index.html && test -f dist/CNAME
           ! grep -rl '{{\|{%' dist --include=*.html
-      - uses: actions/upload-pages-artifact@v3
+      - if: steps.lifetime.outputs.skip != 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.build.outputs.skip != 'true'
     needs: build
     runs-on: ubuntu-latest
     permissions:
