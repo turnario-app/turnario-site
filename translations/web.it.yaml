@@ -273,7 +273,7 @@ site:
         intro: Basic è gratis e resta gratis. Pro sblocca tutto, con %days% giorni di prova sui piani mensile e annuale.
         loyal:
             title: Arrivi dalle vecchie app Turnario?
-            body: "Importa i tuoi dati o usa il codice invito: il primo anno di Pro annuale a %first_year% (poi %yearly%) e, per %days% giorni, Pro per sempre a %lifetime%."
+            body: "Importa i tuoi dati o usa il codice invito: il primo anno di Pro annuale a %first_year% (poi %yearly%)."
         group:
             title: Sindacato o associazione?
             body: "Da %members% iscritti in su, ognuno ha Pro annuale a %price% con il codice del gruppo. Scrivici dalla pagina Supporto."
