@@ -15,7 +15,7 @@ php build/build.php --env=qa   # QA host, noindex robots.txt
 - `templates/` – Twig templates (same ones the API used to render) · `translations/` – `web` and `enums` catalogs
 - `config/prod.json`, `config/qa.json` – public host, web app, stores, mailboxes, legal version
 - `data/catalog.json` – **snapshot of the Premium catalog** (prices, offers, features, corps). It must match `GET /api/plans` and the enums of `turnario-api`: when a price changes, change it here too and merge to `main`.
-- Switches in `config/*.json`: `androidStoreUrl` empty → texts say «presto su Android» (overrides in `translations/web.android-soon.*.yaml`); set the Play URL when the app is live and the Google Play badge and the normal texts come back. `lifetimeOnSale: true` shows the «Per sempre» plan again (sale windows stay in the API).
+- Switches in `config/*.json`: `androidStoreUrl` empty → texts say «presto su Android» (overrides in `translations/web.android-soon.*.yaml`); set the Play URL when the app is live and the Google Play badge and the normal texts come back. the «Per sempre» plan follows the API: the Deploy workflow asks `GET /api/plans` (it lists lifetime only while a window is open) at every build and every 30 minutes, and rebuilds when the live site differs (env `LIFETIME_ON_SALE`). `lifetimeOnSale` in `config/*.json` is only the fallback when the API is unreachable.
 - `public/` – copied as is (store badges) · `dist/` – output (ignored)
 
 Pull requests build the site and check it; every push to `main` deploys.
