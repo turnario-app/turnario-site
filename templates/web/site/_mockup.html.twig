@@ -12,7 +12,7 @@
         <legend>{{ 'site.mockup.pick'|trans({}, 'web', locale) }}</legend>
         {% for code in corps %}
             <input type="radio" name="corps" id="corps-{{ code }}" value="{{ code }}"{% if code == (selectedCorps|default('PS'))|lower %} checked{% endif %}>
-            <label class="chip" for="corps-{{ code }}">{{ ('site.corps.' ~ code)|trans({}, 'web', locale) }}</label>
+            <label class="chip" for="corps-{{ code }}">{{ ('site.corps.' ~ code)|trans({}, 'web', locale) }}{% include 'web/site/_corps_badge.html.twig' with {code: code} %}</label>
         {% endfor %}
     </fieldset>
     <div class="phone" role="img" aria-label="{{ 'site.mockup.alt'|trans({}, 'web', locale) }}">

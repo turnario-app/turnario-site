@@ -108,6 +108,16 @@ $twig->addFunction(new TwigFunction('price', static function (float|int $cents, 
 
     return $formatted === false ? \sprintf('%.2f %s', $cents / 100, $currency) : $formatted;
 }));
+// Corps not open yet ("In arrivo") and recently released ("Nuovo"): CORPS_SOON / CORPS_NEW (comma separated codes) are set by the
+// workflow from GET /api/corps/status; config/*.json ("corpsSoon", "corpsNew") is the fallback when the API is unreachable.
+$corpsList = static fn (string $env, string $key): array => \array_values(\array_filter(\array_map(
+    static fn (string $c): string => \mb_strtoupper(\trim($c)),
+    \explode(',', ($v = \getenv($env)) !== false && $v !== '' ? $v : (string) ($config[$key] ?? '')),
+)));
+$corpsSoon = $corpsList('CORPS_SOON', 'corpsSoon');
+$corpsNew = $corpsList('CORPS_NEW', 'corpsNew');
+$twig->addFunction(new TwigFunction('corps_badge', static fn (string $code): ?string => \in_array(\mb_strtoupper($code), $corpsSoon, true) ? 'soon' : (\in_array(\mb_strtoupper($code), $corpsNew, true) ? 'new' : null)));
+$twig->addGlobal('corpsStatus', 'soon=' . \implode(',', $corpsSoon) . ';new=' . \implode(',', $corpsNew));
 $twig->addFunction(new TwigFunction('month_title', static fn (DateTimeInterface $d, string $locale): string => \mb_convert_case((string) (new IntlDateFormatter($locale, IntlDateFormatter::NONE, IntlDateFormatter::NONE, $d->getTimezone(), null, 'LLLL yyyy'))->format($d), \MB_CASE_TITLE)));
 $twig->addFunction(new TwigFunction('enum_cases', static fn (string $enum): array => $enum === 'App\\Enum\\CorpsLandingEnum' ? $catalog['corps'] : throw new RuntimeException("Unknown enum $enum")));
 $twig->addFunction(new TwigFunction('constant', static fn (string $name): mixed => $catalog['constants'][$name] ?? (\defined($name) ? \constant($name) : throw new RuntimeException("Unknown constant $name"))));

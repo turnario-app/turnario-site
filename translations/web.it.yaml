@@ -84,6 +84,9 @@ badges:
     google: 'Google Play e il logo di Google Play sono marchi di Google LLC.'
 
 site:
+    badge:
+        soon: In arrivo
+        new: Nuovo
     nav:
         label: Menu principale
         menu: Apri il menu

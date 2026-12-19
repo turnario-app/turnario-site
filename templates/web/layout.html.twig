@@ -5,6 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="turnario-corps" content="{{ corpsStatus }}">
     {% block robots %}<meta name="robots" content="noindex">{% endblock %}
     <meta name="theme-color" content="#455a64">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -147,7 +148,7 @@
             <h2>{{ 'site.footer.corps'|trans({}, 'web', lang) }}</h2>
             <ul>
                 {% for landing in enum_cases('App\\Enum\\CorpsLandingEnum') %}
-                    <li><a href="{{ path('web_corps', {slug: landing.value}) }}">{{ ('site.corps_page.' ~ landing.app.value|lower ~ '.link')|trans({}, 'web', lang) }}</a></li>
+                    <li><a href="{{ path('web_corps', {slug: landing.value}) }}">{{ ('site.corps_page.' ~ landing.app.value|lower ~ '.link')|trans({}, 'web', lang) }}{% include 'web/site/_corps_badge.html.twig' with {code: landing.app.value, locale: lang} %}</a></li>
                 {% endfor %}
             </ul>
         </div>
