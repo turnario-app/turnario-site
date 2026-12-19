@@ -79,7 +79,7 @@
     .corps li { padding: 18px; border-radius: 16px; background: var(--bg); font-weight: 600; text-align: center; }
     .corps a { display: block; color: var(--text); }
     .corps a:hover { color: var(--c); text-decoration: none; }
-    .corps li span { display: block; margin: 0 auto 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+    .corps li span:not(.tag) { display: block; margin: 0 auto 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
     @media (min-width: 720px) { .corps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .values { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
     .values li { font-size: 19px; line-height: 1.4; color: var(--muted); }
@@ -101,6 +101,8 @@
     .tag { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; background: var(--fill); color: var(--muted); }
     .tag--pro { background: color-mix(in srgb, var(--pro) 16%, transparent); color: var(--pro); }
     .tag--new { background: var(--tint); color: var(--bg); }
+    .tag--soon { background: color-mix(in srgb, var(--text) 16%, transparent); color: var(--text); }
+    .corps .tag { display: block; width: fit-content; margin: 8px auto 0; }
     .demo input:checked + label.chip .tag { background: rgba(255, 255, 255, .25); color: inherit; }
 
     /* Feature page: one row per feature, text and checklist. */
@@ -147,7 +149,7 @@
     .cta h2 { color: #fff; }
     .cta p { color: rgba(255, 255, 255, .85); }
     .cta .badges, .cta .actions { justify-content: center; }
-    .cta .store-link, .cta .trademarks { color: rgba(255, 255, 255, .85); }
+    .cta .store-link, .cta .trademarks, .cta .badge-soon small { color: rgba(255, 255, 255, .92); }
     .cta a.button { background: #fff; color: var(--tint); }
     .cta a.button--secondary { background: rgba(255, 255, 255, .16); color: #fff; }
     .cta .soon { background: rgba(255, 255, 255, .16); color: #fff; }
