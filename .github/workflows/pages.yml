@@ -3,6 +3,7 @@ name: Deploy site
 # Builds the static site and publishes it on GitHub Pages (www.turnario.app, from the CNAME in dist/).
 # Production only: the QA site is built with `php build/build.php --env=qa` and served by the QA service (docs in README).
 #
+# The corps not released yet get an «In arrivo» badge and the recent ones «Nuovo» (GET /api/corps/status: RELEASED_CORPS, NEW_CORPS of the API).
 # The «Per sempre» plan is shown only while the API has a lifetime window open: every build asks GET /api/plans
 # (public, anonymous) and the scheduled run rebuilds only when the live site disagrees with the API.
 on:
@@ -27,6 +28,24 @@ jobs:
       skip: ${{ steps.lifetime.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
+      - name: Which corps are open? (GET /api/corps/status)
+        id: corps
+        run: |
+          same=true
+          if st=$(curl -fsS --retry 3 --retry-delay 10 --max-time 30 https://api.turnario.app/api/corps/status) \
+            && echo "$st" | jq -e '.items | type == "array"' >/dev/null; then
+            soon=$(echo "$st" | jq -r '[.items[] | select(.released | not) | .code] | join(",")')
+            new=$(echo "$st" | jq -r '[.items[] | select(.new) | .code] | join(",")')
+            echo "CORPS_SOON=$soon" >> "$GITHUB_ENV"
+            echo "CORPS_NEW=$new" >> "$GITHUB_ENV"
+            echo "API says soon=$soon new=$new"
+            live=$(curl -fsS --max-time 20 https://www.turnario.app/ | sed -n 's/.*name="turnario-corps" content="\([^"]*\)".*/\1/p' | head -1)
+            echo "Live site shows: $live"
+            [ "$live" = "soon=$soon;new=$new" ] || same=false
+          else
+            echo "API not reachable or not JSON: keeping the corps in config/prod.json"
+          fi
+          echo "same=$same" >> "$GITHUB_OUTPUT"
       - name: Is lifetime on sale? (GET /api/plans)
         id: lifetime
         run: |
@@ -40,7 +59,7 @@ jobs:
               live=0
               if page=$(curl -fsS --max-time 20 https://www.turnario.app/prezzi) && echo "$page" | grep -q 'class="plan__name">Per sempre'; then live=1; fi
               echo "Live site shows lifetime: $live"
-              [ "$live" = "$on" ] && skip=true
+              [ "$live" = "$on" ] && [ "${{ steps.corps.outputs.same }}" = "true" ] && skip=true
             fi
           else
             echo "API not reachable or not JSON: keeping the value in config/prod.json"

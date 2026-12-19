@@ -1,0 +1,3 @@
+{# Small badge next to a corps: «In arrivo» while it is not released, «Nuovo» for a while after. `code` is an AppEnum value (any case), `locale` the reader's language. #}
+{% set badge = corps_badge(code) %}
+{% if badge %}<span class="tag tag--{{ badge }}">{{ ('site.badge.' ~ badge)|trans({}, 'web', locale) }}</span>{% endif %}
