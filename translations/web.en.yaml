@@ -113,6 +113,7 @@ site:
         vvf: Fire Brigade
         cc: Carabinieri
         ts: Healthcare
+        gdf: Guardia di Finanza
     slot:
         morning: { name: Morning, letter: M }
         afternoon: { name: Afternoon, letter: A }
@@ -345,6 +346,7 @@ site:
             vvf: Fire Brigade
             cc: Carabinieri
             ts: Healthcare
+            gdf: Guardia di Finanza
             other: Other
         price:
             'yes': 'Yes'
@@ -533,6 +535,39 @@ site:
                 2:
                     q: Does it work for care workers, midwives and technicians too?
                     a: Yes. Turnario is for anyone working shifts in healthcare. Pick the pattern, track leave, swaps and overtime and keep count of your hours.
+                3:
+                    q: How much does Turnario cost?
+                    a: The shift calendar is free. Pro costs from %price% a month, with a %days%-day trial.
+        gdf:
+            link: Guardia di Finanza shifts
+            title: Guardia di Finanza shifts, the calendar for five, four and three-day cycles | Turnario
+            description: The shift calendar for the Guardia di Finanza (Italian Financial Police) with five, four and three-day cycles and continuous patterns. Track leave, rest days, time off in lieu and overtime. On iPhone, Android and the web.
+            eyebrow: For the Guardia di Finanza
+            headline: Your <strong>Guardia di Finanza shifts</strong>, always in your pocket.
+            intro: Pick your pattern and Turnario draws your duty for the whole year, with holidays, rest days and post-night days. Track leave, time off in lieu and overtime and always know what you have left.
+            patterns:
+                title: Guardia di Finanza shift patterns, ready to use
+                body: The patterns most used in units are already in the app. If yours is different you create it, with its sequence and start day.
+                items:
+                    1: Five-day cycle, evening, afternoon, morning, night and rest
+                    2: Four and three-day cycles
+                    3: Continuous morning and afternoon, weekly and alternating
+                    4: Pattern changes over time, history kept
+            needs:
+                title: Keep count of your duty
+                body: Each day shows the shift and what happened. Hour and day banks update on their own.
+                items:
+                    1: Leave, rest days and time off in lieu
+                    2: Overtime with times and duration
+                    3: Hour and day banks, year by year
+                    4: Monthly CSV report, handy to check your payslip
+            faq:
+                1:
+                    q: Is the five-day cycle there for the Guardia di Finanza?
+                    a: Yes. The five-day cycle (evening, afternoon, morning, night, rest) is ready, along with the four and three-day cycles and the continuous ones. Pick the start day and the calendar fills itself.
+                2:
+                    q: Can I track overtime and time off in lieu?
+                    a: Yes. On each day add overtime, time off in lieu, leave and permits with times and notes. With Pro the hour and day banks update with every activity.
                 3:
                     q: How much does Turnario cost?
                     a: The shift calendar is free. Pro costs from %price% a month, with a %days%-day trial.
