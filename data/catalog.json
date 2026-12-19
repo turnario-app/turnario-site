@@ -75,6 +75,15 @@
       "app": {
         "value": "TS"
       }
+    },
+    {
+      "value": "guardia-di-finanza",
+      "translationPrefix": "site.corps_page.gdf",
+      "tint": "#a67c00",
+      "darkTint": "#ffd54f",
+      "app": {
+        "value": "GDF"
+      }
     }
   ],
   "constants": {

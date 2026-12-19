@@ -113,6 +113,7 @@ site:
         vvf: Vigili del Fuoco
         cc: Carabinieri
         ts: Sanità
+        gdf: Guardia di Finanza
     slot:
         morning: { name: Mattina, letter: M }
         afternoon: { name: Pomeriggio, letter: P }
@@ -345,6 +346,7 @@ site:
             vvf: Vigili del Fuoco
             cc: Carabinieri
             ts: Sanità
+            gdf: Guardia di Finanza
             other: Altro
         price:
             'yes': Sì
@@ -533,6 +535,39 @@ site:
                 2:
                     q: Va bene anche per OSS, ostetriche e tecnici?
                     a: Sì. Turnario serve a chiunque lavori a turni in Sanità. Scegli la turnazione, segna ferie, cambi e straordinari e tieni il conto delle ore.
+                3:
+                    q: Quanto costa Turnario?
+                    a: Il calendario dei turni è gratis. Pro costa da %price% al mese, con %days% giorni di prova.
+        gdf:
+            link: Turni Guardia di Finanza
+            title: Turni Guardia di Finanza, il calendario in quinta, quarta e terza | Turnario
+            description: Il calendario dei turni per la Guardia di Finanza con le turnazioni in quinta, in quarta, in terza e continuative. Segna licenze, riposi, recuperi e straordinari. Su iPhone, Android e web.
+            eyebrow: Per la Guardia di Finanza
+            headline: I tuoi <strong>turni in Guardia di Finanza</strong>, sempre in tasca.
+            intro: Scegli la tua turnazione e Turnario disegna il servizio per tutto l'anno, con festivi, riposi e smontanti. Segna licenze, recuperi e straordinari e sai sempre quanto ti resta.
+            patterns:
+                title: Le turnazioni della Guardia di Finanza, già pronte
+                body: Le turnazioni più usate nei reparti sono già nell'app. Se la tua è diversa la crei tu, con la sequenza e il giorno di partenza.
+                items:
+                    1: In quinta, sera, pomeriggio, mattina, notte e riposo
+                    2: In quarta e in terza
+                    3: Continuativi mattina e pomeriggio, settimanale e alternati
+                    4: Cambi di turnazione nel tempo, senza perdere lo storico
+            needs:
+                title: Tieni il conto del servizio
+                body: Ogni giorno mostra il turno e quello che è successo. Le banche ore e giorni si aggiornano da sole.
+                items:
+                    1: Licenze, riposi e recuperi
+                    2: Straordinari con orari e durata
+                    3: Banca ore e giorni, anno per anno
+                    4: Report del mese in CSV, utile per controllare il cedolino
+            faq:
+                1:
+                    q: C'è la turnazione in quinta per la Guardia di Finanza?
+                    a: Sì. La quinta (sera, pomeriggio, mattina, notte, riposo) è già pronta, insieme alla quarta, alla terza e ai continuativi. Scegli il giorno di partenza e il calendario si riempie da solo.
+                2:
+                    q: Posso segnare straordinari e recuperi?
+                    a: Sì. Su ogni giorno aggiungi straordinari, recuperi, licenze e permessi con orari e note. Con Pro le banche ore e giorni si aggiornano a ogni attività.
                 3:
                     q: Quanto costa Turnario?
                     a: Il calendario dei turni è gratis. Pro costa da %price% al mese, con %days% giorni di prova.

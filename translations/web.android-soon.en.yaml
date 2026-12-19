@@ -26,3 +26,5 @@ site:
             description: 'The shift calendar for the Carabinieri with even and odd five-day cycles, four and three-day cycles. Track leave, rest days, time off in lieu and overtime. On iPhone and the web, Android coming soon.'
         ts:
             description: 'The shift calendar for nurses, care workers and healthcare staff with the five-day cycle, morning, afternoon, night and post-night. Track leave, nights and overtime. On iPhone and the web, Android coming soon.'
+        gdf:
+            description: 'The shift calendar for the Guardia di Finanza (Italian Financial Police) with five, four and three-day cycles and continuous patterns. Track leave, rest days, time off in lieu and overtime. On iPhone and the web, Android coming soon.'
