@@ -21,6 +21,9 @@
     .hero__grid { display: grid; gap: 40px; align-items: center; }
     .hero .actions { align-items: center; margin-top: 24px; }
     .hero .badges { margin-top: 20px; }
+    .badge-soon { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; cursor: not-allowed; }
+    .badge-soon img { opacity: .4; filter: grayscale(1); pointer-events: none; }
+    .badge-soon small { font-size: 12px; font-weight: 600; color: var(--muted); }
     .hero__note { margin-top: 16px; }
     .soon { display: inline-flex; align-items: center; gap: 8px; margin: 20px 0 0; padding: 8px 14px; border-radius: 999px; background: var(--fill); color: var(--muted); font-size: 15px; }
     @media (min-width: 900px) { .hero { padding: 72px 0 88px; } .hero__grid { grid-template-columns: 1.1fr .9fr; gap: 56px; } .site h1 { font-size: 60px; } .site h2 { font-size: 40px; } .section { padding: 88px 0; } }
