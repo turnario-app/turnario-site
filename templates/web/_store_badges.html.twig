@@ -1,18 +1,27 @@
 {# Store links. The badges are the official artwork, unaltered, App Store first, same height (store guidelines); without the files they are plain links. #}
 {% set iosBadge = iosStoreUrl ? store_badge('app-store', locale) : null %}
 {% set androidBadge = androidStoreUrl ? store_badge('google-play', locale) : null %}
-{% if iosStoreUrl or androidStoreUrl %}
+{# Without a Google Play URL the badge stays, greyed out and not clickable, with «In arrivo» under it. #}
+{% set androidSoon = not androidStoreUrl %}
+{% set androidSoonBadge = androidSoon ? store_badge('google-play', locale) : null %}
+{% if iosStoreUrl or androidStoreUrl or androidSoon %}
     <p class="badges">
         {% if iosStoreUrl %}
             {% if iosBadge %}<a class="badge" href="{{ iosStoreUrl }}"><img src="{{ iosBadge }}" alt="{{ 'badges.ios_alt'|trans({}, 'web', locale) }}" height="48"></a>
             {% else %}<a class="store-link" href="{{ iosStoreUrl }}">{{ 'open_app.ios'|trans({}, 'web', locale) }}</a>{% endif %}
         {% endif %}
-        {% if androidStoreUrl %}
+        {% if androidSoon %}
+            <span class="badge-soon" aria-disabled="true">
+                {% if androidSoonBadge %}<img src="{{ androidSoonBadge }}" alt="{{ 'badges.android_alt'|trans({}, 'web', locale) }}" height="48">
+                {% else %}<span class="store-link">{{ 'open_app.android'|trans({}, 'web', locale) }}</span>{% endif %}
+                <span class="badge-soon__label">{{ 'badges.soon'|trans({}, 'web', locale) }}</span>
+            </span>
+        {% else %}
             {% if androidBadge %}<a class="badge" href="{{ androidStoreUrl }}"><img src="{{ androidBadge }}" alt="{{ 'badges.android_alt'|trans({}, 'web', locale) }}" height="48"></a>
             {% else %}<a class="store-link" href="{{ androidStoreUrl }}">{{ 'open_app.android'|trans({}, 'web', locale) }}</a>{% endif %}
         {% endif %}
     </p>
-    {% if iosBadge or androidBadge %}
-        <p class="muted trademarks">{% if iosBadge %}{{ 'badges.apple'|trans({}, 'web', locale) }} {% endif %}{% if androidBadge %}{{ 'badges.google'|trans({}, 'web', locale) }}{% endif %}</p>
+    {% if iosBadge or androidBadge or androidSoonBadge %}
+        <p class="muted trademarks">{% if iosBadge %}{{ 'badges.apple'|trans({}, 'web', locale) }} {% endif %}{% if androidBadge or androidSoonBadge %}{{ 'badges.google'|trans({}, 'web', locale) }}{% endif %}</p>
     {% endif %}
 {% endif %}
