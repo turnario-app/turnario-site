@@ -27,4 +27,4 @@ site:
         ts:
             description: 'Il calendario dei turni per infermieri, OSS e personale sanitario con la turnazione in quinta, mattina, pomeriggio, notte e smonto. Segna ferie, notti e straordinari. Su iPhone e web, presto su Android.'
         gdf:
-            description: 'Il calendario dei turni per la Guardia di Finanza con le turnazioni in quinta, in quarta, in terza e continuative. Segna licenze, riposi, recuperi e straordinari. Su iPhone e web, presto su Android.'
+            description: 'Il calendario dei turni per la Guardia di Finanza: 6 giorni × 6 ore, ufficio 8-14 e turnazioni in quinta, da adattare al tuo reparto. Segna licenze, riposi, recuperi e straordinari. Su iPhone e web, presto su Android.'

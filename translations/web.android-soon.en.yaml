@@ -27,4 +27,4 @@ site:
         ts:
             description: 'The shift calendar for nurses, care workers and healthcare staff with the five-day cycle, morning, afternoon, night and post-night. Track leave, nights and overtime. On iPhone and the web, Android coming soon.'
         gdf:
-            description: 'The shift calendar for the Guardia di Finanza (Italian Financial Police) with five, four and three-day cycles and continuous patterns. Track leave, rest days, time off in lieu and overtime. On iPhone and the web, Android coming soon.'
+            description: 'The shift calendar for the Guardia di Finanza (Italian Financial Police): 6 days × 6 hours, office 8-14 and five-day cycles, to adapt to your unit. Track leave, rest days, time off in lieu and overtime. On iPhone and the web, Android coming soon.'

@@ -543,19 +543,19 @@ site:
                     a: Il calendario dei turni è gratis. Pro costa da %price% al mese, con %days% giorni di prova.
         gdf:
             link: Turni Guardia di Finanza
-            title: Turni Guardia di Finanza, il calendario in quinta, quarta e terza | Turnario
-            description: Il calendario dei turni per la Guardia di Finanza con le turnazioni in quinta, in quarta, in terza e continuative. Segna licenze, riposi, recuperi e straordinari. Su iPhone, Android e web.
+            title: Turni Guardia di Finanza, il calendario dei tuoi turni | Turnario
+            description: 'Il calendario dei turni per la Guardia di Finanza: 6 giorni × 6 ore, ufficio 8-14 e turnazioni in quinta, da adattare al tuo reparto. Segna licenze, riposi, recuperi e straordinari. Su iPhone, Android e web.'
             eyebrow: Per la Guardia di Finanza
             headline: I tuoi <strong>turni in Guardia di Finanza</strong>, sempre in tasca.
-            intro: Scegli la tua turnazione e Turnario disegna il servizio per tutto l'anno, con festivi, riposi e smontanti. Segna licenze, recuperi e straordinari e sai sempre quanto ti resta.
+            intro: 'I turni della Guardia di Finanza dipendono dal reparto e dagli ordini di servizio, e spesso cambiano ogni settimana. Scegli un modello di partenza o crea la tua turnazione con gli orari del reparto: Turnario disegna il servizio con festivi e riposi. Segna licenze, recuperi e straordinari e sai sempre quanto ti resta.'
             patterns:
-                title: Le turnazioni della Guardia di Finanza, già pronte
-                body: Le turnazioni più usate nei reparti sono già nell'app. Se la tua è diversa la crei tu, con la sequenza e il giorno di partenza.
+                title: I modelli per la Guardia di Finanza, da adattare al tuo reparto
+                body: 'Non esiste un ciclo uguale per tutti: ogni reparto decide i suoi turni. Parti da un modello, oppure crea la tua turnazione settimanale con gli orari del tuo reparto.'
                 items:
-                    1: In quinta, sera, pomeriggio, mattina, notte e riposo
-                    2: In quarta e in terza
-                    3: Continuativi mattina e pomeriggio, settimanale e alternati
-                    4: Cambi di turnazione nel tempo, senza perdere lo storico
+                    1: 6 giorni × 6 ore, da lunedì a sabato, per i servizi continuativi
+                    2: Ufficio 8-14, da lunedì a sabato
+                    3: Turnazioni in quinta, quarta e terza, se il tuo reparto le usa
+                    4: Turnazione tua, con orari e giorni a scelta
             needs:
                 title: Tieni il conto del servizio
                 body: Ogni giorno mostra il turno e quello che è successo. Le banche ore e giorni si aggiornano da sole.
@@ -566,8 +566,8 @@ site:
                     4: Report del mese in CSV, utile per controllare il cedolino
             faq:
                 1:
-                    q: C'è la turnazione in quinta per la Guardia di Finanza?
-                    a: Sì. La quinta (sera, pomeriggio, mattina, notte, riposo) è già pronta, insieme alla quarta, alla terza e ai continuativi. Scegli il giorno di partenza e il calendario si riempie da solo.
+                    q: Ci sono i turni della Guardia di Finanza?
+                    a: 'Ci sono modelli di partenza (6 giorni × 6 ore, ufficio 8-14, quinta, quarta e terza), non cicli ufficiali: i turni reali dipendono dal reparto. Scegli il più vicino al tuo oppure crea la tua turnazione con gli orari del reparto.'
                 2:
                     q: Posso segnare straordinari e recuperi?
                     a: Sì. Su ogni giorno aggiungi straordinari, recuperi, licenze e permessi con orari e note. Con Pro le banche ore e giorni si aggiornano a ogni attività.
