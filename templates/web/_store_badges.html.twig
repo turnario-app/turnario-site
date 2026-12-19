@@ -1,6 +1,7 @@
 {# Store links. The badges are the official artwork, unaltered, App Store first, same height (store guidelines); without the files they are plain links. #}
 {% set iosBadge = iosStoreUrl ? store_badge('app-store', locale) : null %}
 {% set androidBadge = androidStoreUrl ? store_badge('google-play', locale) : null %}
+{% set androidSoon = not androidStoreUrl and iosStoreUrl and store_badge('google-play', locale) %}
 {% if iosStoreUrl or androidStoreUrl %}
     <p class="badges">
         {% if iosStoreUrl %}
@@ -10,6 +11,8 @@
         {% if androidStoreUrl %}
             {% if androidBadge %}<a class="badge" href="{{ androidStoreUrl }}"><img src="{{ androidBadge }}" alt="{{ 'badges.android_alt'|trans({}, 'web', locale) }}" height="48"></a>
             {% else %}<a class="store-link" href="{{ androidStoreUrl }}">{{ 'open_app.android'|trans({}, 'web', locale) }}</a>{% endif %}
+        {% elseif androidSoon %}
+            <span class="badge-soon" aria-disabled="true"><img src="{{ store_badge('google-play', locale) }}" alt="{{ 'badges.android_alt'|trans({}, 'web', locale) }}" height="48"><small>{{ 'site.badge.soon'|trans({}, 'web', locale) }}</small></span>
         {% endif %}
     </p>
     {% if iosBadge or androidBadge %}
