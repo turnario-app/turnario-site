@@ -21,7 +21,7 @@
 {% endblock %}
 
 {% block content %}
-<div class="corps-page" style="--corps-light: {{ landing.tint }}; --corps-dark: {{ landing.darkTint }}">
+<div class="corps-page" style="--corps-light: {{ landing.app.value == 'GDF' ? '#7f5f00' : landing.tint }}; --corps-dark: {{ landing.darkTint }}">
     <section class="hero">
         <div class="wrap hero__grid">
             <div class="reveal">

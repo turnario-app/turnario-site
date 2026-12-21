@@ -11,7 +11,7 @@
                 <h1>{{ 'site.pricing.headline'|trans({}, 'web', locale)|raw }}</h1>
                 <p class="lead">{{ 'site.pricing.intro'|trans({'%days%': constant('App\\Enum\\PremiumPlanEnum::TRIAL_DAYS')}, 'web', locale) }}</p>
             </div>
-            {% include 'web/site/_plans.html.twig' %}
+            {% include 'web/site/_plans.html.twig' with {planHeading: 'h2'} %}
 
             <div class="loyal">
                 <p><strong>{{ 'site.pricing.loyal.title'|trans({}, 'web', locale) }}</strong>
