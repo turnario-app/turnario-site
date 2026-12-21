@@ -1,7 +1,19 @@
 {% extends 'web/layout.html.twig' %}
 
 {% block robots %}<meta name="robots" content="index, follow">{% endblock %}
-{% block meta %}{% if site.baseUrl %}<link rel="canonical" href="{{ site.baseUrl }}/privacy">{% endif %}{% endblock %}
+{% block meta %}
+    <meta name="description" content="Informativa sulla privacy di Turnario: quali dati personali tratta l&#39;app, perché, per quanto tempo e come esercitare i tuoi diritti.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Turnario">
+    <meta property="og:title" content="{{ block('title')|trim }}">
+    <meta property="og:description" content="Informativa sulla privacy di Turnario: quali dati personali tratta l&#39;app, perché, per quanto tempo e come esercitare i tuoi diritti.">
+    <meta property="og:locale" content="it_IT">
+    {% if site.baseUrl %}
+        <link rel="canonical" href="{{ site.baseUrl }}/privacy">
+        <meta property="og:url" content="{{ site.baseUrl }}/privacy">
+        <meta property="og:image" content="{{ site.baseUrl }}/images/og-image.png">
+    {% endif %}
+{% endblock %}
 
 {% block title %}Informativa sulla privacy di Turnario{% endblock %}
 

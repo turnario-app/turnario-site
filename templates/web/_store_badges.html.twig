@@ -5,14 +5,14 @@
 {% if iosStoreUrl or androidStoreUrl %}
     <p class="badges">
         {% if iosStoreUrl %}
-            {% if iosBadge %}<a class="badge" href="{{ iosStoreUrl }}"><img src="{{ iosBadge }}" alt="{{ 'badges.ios_alt'|trans({}, 'web', locale) }}" height="48"></a>
+            {% if iosBadge %}<a class="badge" href="{{ iosStoreUrl }}"><img src="{{ iosBadge }}" alt="{{ 'badges.ios_alt'|trans({}, 'web', locale) }}" width="144" height="48"></a>
             {% else %}<a class="store-link" href="{{ iosStoreUrl }}">{{ 'open_app.ios'|trans({}, 'web', locale) }}</a>{% endif %}
         {% endif %}
         {% if androidStoreUrl %}
-            {% if androidBadge %}<a class="badge" href="{{ androidStoreUrl }}"><img src="{{ androidBadge }}" alt="{{ 'badges.android_alt'|trans({}, 'web', locale) }}" height="48"></a>
+            {% if androidBadge %}<a class="badge" href="{{ androidStoreUrl }}"><img src="{{ androidBadge }}" alt="{{ 'badges.android_alt'|trans({}, 'web', locale) }}" width="162" height="48"></a>
             {% else %}<a class="store-link" href="{{ androidStoreUrl }}">{{ 'open_app.android'|trans({}, 'web', locale) }}</a>{% endif %}
         {% elseif androidSoon %}
-            <span class="badge-soon" aria-disabled="true"><img src="{{ store_badge('google-play', locale) }}" alt="{{ 'badges.android_alt'|trans({}, 'web', locale) }}" height="48"><small>{{ 'site.badge.soon'|trans({}, 'web', locale) }}</small></span>
+            <span class="badge-soon" aria-disabled="true"><img src="{{ store_badge('google-play', locale) }}" alt="{{ 'badges.android_alt'|trans({}, 'web', locale) }}" width="162" height="48"><small>{{ 'site.badge.soon'|trans({}, 'web', locale) }}</small></span>
         {% endif %}
     </p>
     {% if iosBadge or androidBadge %}

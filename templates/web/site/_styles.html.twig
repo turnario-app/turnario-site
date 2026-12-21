@@ -1,6 +1,6 @@
 {# Styles of the site pages (home, features, prices, support), on top of the ones of web/layout.html.twig. Shift colours are the --slot-* tokens of the web app. #}
 <style>
-    :root { --slot-morning: #b77d00; --slot-afternoon: #e4572e; --slot-evening: #8e44ad; --slot-night: #3949ab; --slot-rest: #8e8e93; --pro: #af52de; }
+    :root { --slot-morning: #b77d00; --slot-afternoon: #e4572e; --slot-evening: #8e44ad; --slot-night: #3949ab; --slot-rest: #8e8e93; --pro: #8e24aa; }
     @media (prefers-color-scheme: dark) { :root { --slot-morning: #ffd60a; --slot-afternoon: #ff9f0a; --slot-evening: #bf5af2; --slot-night: #7d8bff; --slot-rest: #98989f; --pro: #bf5af2; } }
     main.site { max-width: none; padding: 0; }
     .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
@@ -8,7 +8,7 @@
     .section--card { background: var(--card); }
     .section__head { max-width: 640px; margin: 0 0 32px; }
     .section__head--center { margin-left: auto; margin-right: auto; text-align: center; }
-    .eyebrow { margin: 0 0 8px; color: var(--tint); font-size: 14px; font-weight: 600; letter-spacing: .02em; }
+    .eyebrow { margin: 0 0 8px; color: color-mix(in srgb, var(--tint) 70%, var(--text)); font-size: 14px; font-weight: 600; letter-spacing: .02em; }
     .site h1 { font-size: 40px; line-height: 1.08; letter-spacing: -.03em; margin: 0 0 16px; }
     .site h1 strong, .site h2 strong { color: var(--tint); font-weight: inherit; }
     .site h2 { font-size: 30px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 12px; }
@@ -40,7 +40,7 @@
     .demo:has(#corps-vvf:checked) { --tint: #c62828; }
     .demo:has(#corps-cc:checked) { --tint: #1a237e; }
     .demo:has(#corps-ts:checked) { --tint: #00796b; }
-    .demo:has(#corps-gdf:checked) { --tint: #a67c00; --slot-morning: #2e9e5b; }
+    .demo:has(#corps-gdf:checked) { --tint: #7f5f00; --slot-morning: #2e9e5b; }
     @media (prefers-color-scheme: dark) {
         .demo { --tint: #90a4ae; }
         .demo:has(#corps-ps:checked) { --tint: #64b5f6; }
@@ -71,7 +71,7 @@
     [data-slot=rest] { --slot: var(--slot-rest); }
     .phone__day { margin-top: 10px; padding: 12px; border-radius: 14px; background: var(--card); font-size: 13px; }
     .phone__day strong { display: block; font-size: 14px; margin-bottom: 6px; }
-    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; margin: 0 4px 4px 0; border-radius: 999px; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--slot, var(--tint)) 16%, transparent); color: var(--slot, var(--tint)); }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; margin: 0 4px 4px 0; border-radius: 999px; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--slot, var(--tint)) 16%, transparent); color: color-mix(in srgb, var(--slot, var(--tint)) 65%, var(--text)); }
     .legend { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; margin: 10px 0 0; padding: 0; list-style: none; font-size: 11px; color: var(--muted); }
     .legend li::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 4px; border-radius: 50%; background: var(--slot); }
 
@@ -120,6 +120,7 @@
     .plan { position: relative; display: flex; flex-direction: column; padding: 28px 24px; border-radius: 24px; background: var(--card); box-shadow: var(--shadow); }
     .plan--best { box-shadow: 0 0 0 2px var(--tint), var(--shadow); }
     .plan__ribbon { position: absolute; top: -12px; left: 24px; padding: 4px 12px; border-radius: 999px; background: var(--tint); color: var(--tint-contrast); font-size: 12px; font-weight: 700; }
+    .site h2.plan__name { font-size: 19px; letter-spacing: -.01em; margin: 0 0 6px; }
     .plan__name { font-size: 17px; font-weight: 600; margin: 0 0 8px; }
     .plan__price { font-size: 40px; font-weight: 700; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; margin: 0 0 4px; }
     .plan__price small { font-size: 17px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
