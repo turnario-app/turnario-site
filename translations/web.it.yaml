@@ -144,7 +144,7 @@ site:
         eyebrow: Per chi lavora a turni
         headline: I tuoi <strong>turni</strong>, le <strong>ferie</strong> e le <strong>ore</strong> in un solo calendario.
         intro: Scegli la turnazione e Turnario disegna i turni per tutto l'anno. Segna ferie, permessi e straordinari, e sai sempre quanti giorni e quante ore ti restano.
-        price_note: Il calendario dei turni è gratis. Pro costa da %price% al mese, con %days% giorni di prova.
+        price_note: Il calendario dei turni è gratis. Premium costa da %price% al mese, con %days% giorni di prova.
         corps:
             title: Pensato per il tuo lavoro
             body: Le turnazioni più usate di ogni corpo sono già pronte, con i festivi e le ricorrenze. Se la tua è diversa, la crei tu.
@@ -175,9 +175,9 @@ site:
             title: Tutto quello che serve, niente di più
             more: Vedi tutte le funzioni
         prices:
-            title: Gratis per i turni, Pro per tutto il resto
-            body: Prova Pro senza impegno e scegli il piano che preferisci.
-            more: Confronta Basic e Pro
+            title: Gratis per i turni, Premium per tutto il resto
+            body: Prova Premium senza impegno e scegli il piano che preferisci.
+            more: Confronta Basic e Premium
     features:
         calendar:
             title: Calendario dei turni
@@ -230,7 +230,7 @@ site:
                 3: Accesso con email, Apple o Google
         import:
             title: Dalle vecchie app Turnario
-            body: Se usavi le vecchie app Turnario su iPhone porti con te i tuoi dati, e paghi Pro a prezzo ridotto.
+            body: Se usavi le vecchie app Turnario su iPhone porti con te i tuoi dati, e paghi Premium a prezzo ridotto.
             points:
                 1: Import dei giorni, delle attività e dei tipi
                 2: Prezzi ridotti per chi arriva dalle vecchie app
@@ -246,10 +246,10 @@ site:
         title: Funzioni di Turnario
         description: "Calendario dei turni, ferie e permessi, banca ore, report ed export CSV, stima in euro delle attività. App per iPhone, Android e web."
         headline: Tutto il tuo servizio, <strong>giorno per giorno</strong>.
-        intro: Il calendario dei turni è gratis per sempre. Con Pro aggiungi il diario, i tuoi tipi di attività, le banche ore e giorni, i report e la stima in euro di straordinari e attività.
+        intro: Il calendario dei turni è gratis per sempre. Con Premium aggiungi il diario, i tuoi tipi di attività, le banche ore e giorni, i report e la stima in euro di straordinari e attività.
         cta:
-            title: Prova Pro gratis
-            body: Pro costa da %price% al mese e puoi provarlo senza pagare nulla.
+            title: Prova Premium gratis
+            body: Premium costa da %price% al mese e puoi provarlo senza pagare nulla.
             button: Vedi i prezzi
     plans:
         best: Il più conveniente
@@ -258,32 +258,32 @@ site:
             name: Mensile
             per: al mese
             note: Si rinnova ogni mese, disdici quando vuoi.
-            cta: Prova Pro mensile
+            cta: Prova Premium mensile
         yearly:
             name: Annuale
             per: all'anno
             note: Si rinnova ogni anno, disdici quando vuoi.
             equivalent: Pari a %price% al mese, risparmi il %saving%%
-            cta: Prova Pro annuale
+            cta: Prova Premium annuale
         lifetime:
             name: Per sempre
             per: una volta
-            note: Un solo pagamento, Pro per sempre. In vendita solo per un periodo limitato.
-            cta: Prendi Pro per sempre
+            note: Un solo pagamento, Premium per sempre. In vendita solo per un periodo limitato.
+            cta: Prendi Premium per sempre
     pricing:
         title: Prezzi di Turnario
-        description: "Il calendario dei turni è gratis. Turnario Pro costa da %price% al mese, con prova gratuita. Confronta i piani Basic e Pro."
+        description: "Il calendario dei turni è gratis. Turnario Premium costa da %price% al mese, con prova gratuita. Confronta i piani Basic e Premium."
         headline: Un prezzo <strong>semplice</strong>.
-        intro: Basic è gratis e resta gratis. Pro sblocca tutto, con %days% giorni di prova sui piani mensile e annuale.
+        intro: Basic è gratis e resta gratis. Premium sblocca tutto, con %days% giorni di prova sui piani mensile e annuale.
         loyal:
             title: Arrivi dalle vecchie app Turnario?
-            body: "Importa i tuoi dati o usa il codice invito: il primo anno di Pro annuale a %first_year% (poi %yearly%)."
+            body: "Importa i tuoi dati o usa il codice invito: il primo anno di Premium annuale a %first_year% (poi %yearly%)."
         group:
             title: Sindacato o associazione?
-            body: "Da %members% iscritti in su, ognuno ha Pro annuale a %price% con il codice del gruppo. Scrivici dalla pagina Supporto."
+            body: "Da %members% iscritti in su, ognuno ha Premium annuale a %price% con il codice del gruppo. Scrivici dalla pagina Supporto."
         compare:
-            title: Basic e Pro a confronto
-            body: Con Basic hai sempre i turni. Pro aggiunge tutto quello che ti serve per tenere il conto.
+            title: Basic e Premium a confronto
+            body: Con Basic hai sempre i turni. Premium aggiunge tutto quello che ti serve per tenere il conto.
             feature: Funzione
             included: Incluso
             excluded: Non incluso
@@ -305,7 +305,7 @@ site:
         title: Domande frequenti
         free:
             q: Turnario è gratis?
-            a: Sì. Il calendario dei turni, le turnazioni, i festivi e le app su tutti i dispositivi sono gratis. Pro aggiunge il diario delle attività, i tipi personali, le banche ore e giorni, i report e la stima in euro di straordinari e attività.
+            a: Sì. Il calendario dei turni, le turnazioni, i festivi e le app su tutti i dispositivi sono gratis. Premium aggiunge il diario delle attività, i tipi personali, le banche ore e giorni, i report e la stima in euro di straordinari e attività.
         pattern:
             q: La mia turnazione non c'è, cosa faccio?
             a: Puoi creare una turnazione personale con la sequenza dei tuoi turni e il giorno di partenza. Il calendario si aggiorna da solo.
@@ -314,13 +314,13 @@ site:
             a: Sì. Accedi con lo stesso account sull'app per iPhone, su quella per Android e sull'app web e trovi gli stessi dati ovunque.
         import:
             q: Usavo le vecchie app Turnario, perdo i miei dati?
-            a: No. La nuova app per iPhone importa i dati delle vecchie app Turnario, e chi importa paga Pro a prezzo ridotto. Chi non può importare può avere gli stessi prezzi con un codice invito.
+            a: No. La nuova app per iPhone importa i dati delle vecchie app Turnario, e chi importa paga Premium a prezzo ridotto. Chi non può importare può avere gli stessi prezzi con un codice invito.
         trial:
             q: Come funziona la prova gratuita?
             a: I piani mensile e annuale partono con %days% giorni di prova. Se disdici prima della fine della prova non paghi nulla.
         cancel:
             q: Come disdico l'abbonamento?
-            a: Dalla pagina Abbonamento dell'app, quando vuoi. Pro resta attivo fino alla fine del periodo già pagato.
+            a: Dalla pagina Abbonamento dell'app, quando vuoi. Premium resta attivo fino alla fine del periodo già pagato.
         payment:
             q: Come posso pagare?
             a: Con carta, tramite Stripe, il fornitore dei pagamenti. I dati della carta li tratta Stripe, non noi.
@@ -361,7 +361,7 @@ site:
             corps: In quale corpo lavori?
             other_corps: Se hai scelto "Altro", quale? (facoltativo)
             other_corps_hint: Es. Guardia di Finanza, Polizia Locale
-            price: Pagheresti %price% all'anno per Turnario Pro? (facoltativo)
+            price: Pagheresti %price% all'anno per Turnario Premium? (facoltativo)
             price_note: Il calendario dei turni resta gratis. La risposta ci aiuta a decidere il prezzo e non ti impegna.
             consent: Acconsento a ricevere da Turnario un'email al lancio dell'app e al trattamento del mio indirizzo solo per questo scopo, come spiegato nell'<a href="%privacy%">informativa sulla privacy</a>.
             button: Iscrivimi alla lista
@@ -408,7 +408,7 @@ site:
         faq_title: Domande frequenti dei %corps%
         download:
             title: Scarica Turnario
-            body: Il calendario dei turni è gratis. Prova Pro per %days% giorni senza pagare nulla, poi scegli se continuare.
+            body: Il calendario dei turni è gratis. Prova Premium per %days% giorni senza pagare nulla, poi scegli se continuare.
         ps:
             link: Turni Polizia di Stato
             title: Turni Polizia di Stato - calendario e turnazioni | Turnario
@@ -438,10 +438,10 @@ site:
                     a: Sì. La quinta (sera, pomeriggio, mattina, notte, riposo) è già pronta, insieme alla quarta, alla terza e ai continuativi. Scegli il giorno di partenza e il calendario si riempie da solo.
                 2:
                     q: Posso segnare straordinari e recuperi?
-                    a: Sì. Su ogni giorno aggiungi straordinari, recuperi, congedo e permessi con orari e note. Con Pro le banche ore e giorni si aggiornano a ogni attività.
+                    a: Sì. Su ogni giorno aggiungi straordinari, recuperi, congedo e permessi con orari e note. Con Premium le banche ore e giorni si aggiornano a ogni attività.
                 3:
                     q: Quanto costa Turnario?
-                    a: Il calendario dei turni è gratis. Pro costa da %price% al mese, con %days% giorni di prova.
+                    a: Il calendario dei turni è gratis. Premium costa da %price% al mese, con %days% giorni di prova.
         vvf:
             link: Turni Vigili del Fuoco
             title: Turni Vigili del Fuoco - calendario sezioni A-D | Turnario
@@ -471,10 +471,10 @@ site:
                     a: Sì. Le sezioni A, B, C e D sono già pronte, da sole o a coppie, insieme al ciclo giorno, notte, smontante e riposo e al turno di 24 ore.
                 2:
                     q: Posso segnare straordinari e boschiva?
-                    a: Sì. Su ogni giorno aggiungi straordinari, boschiva, ferie e recuperi con orari e note. Con Pro la banca ore si aggiorna a ogni attività.
+                    a: Sì. Su ogni giorno aggiungi straordinari, boschiva, ferie e recuperi con orari e note. Con Premium la banca ore si aggiorna a ogni attività.
                 3:
                     q: Quanto costa Turnario?
-                    a: Il calendario dei turni è gratis. Pro costa da %price% al mese, con %days% giorni di prova.
+                    a: Il calendario dei turni è gratis. Premium costa da %price% al mese, con %days% giorni di prova.
         cc:
             link: Turni Carabinieri
             title: Turni Carabinieri - quinta pari e dispari | Turnario
@@ -504,10 +504,10 @@ site:
                     a: Sì. La quinta è pronta sia sui giorni pari sia sui dispari, insieme alla quarta, alla terza e al continuativo. Scegli il giorno di partenza e il calendario si riempie da solo.
                 2:
                     q: Posso segnare licenze e straordinari?
-                    a: Sì. Su ogni giorno aggiungi licenze, recuperi, straordinari e permessi con orari e note. Con Pro le banche ore e giorni si aggiornano a ogni attività.
+                    a: Sì. Su ogni giorno aggiungi licenze, recuperi, straordinari e permessi con orari e note. Con Premium le banche ore e giorni si aggiornano a ogni attività.
                 3:
                     q: Quanto costa Turnario?
-                    a: Il calendario dei turni è gratis. Pro costa da %price% al mese, con %days% giorni di prova.
+                    a: Il calendario dei turni è gratis. Premium costa da %price% al mese, con %days% giorni di prova.
         ts:
             link: Turni infermieri e Sanità
             title: Turni infermieri e OSS - calendario ospedale | Turnario
@@ -540,7 +540,7 @@ site:
                     a: Sì. Turnario serve a chiunque lavori a turni in Sanità. Scegli la turnazione, segna ferie, cambi e straordinari e tieni il conto delle ore.
                 3:
                     q: Quanto costa Turnario?
-                    a: Il calendario dei turni è gratis. Pro costa da %price% al mese, con %days% giorni di prova.
+                    a: Il calendario dei turni è gratis. Premium costa da %price% al mese, con %days% giorni di prova.
         gdf:
             link: Turni Guardia di Finanza
             title: Turni Guardia di Finanza - calendario e turnazioni | Turnario
@@ -570,10 +570,10 @@ site:
                     a: Sì. La quinta (sera, pomeriggio, mattina, notte, riposo) è già pronta, insieme alla quarta, alla terza e ai continuativi. Scegli il giorno di partenza e il calendario si riempie da solo.
                 2:
                     q: Posso segnare straordinari e recuperi?
-                    a: Sì. Su ogni giorno aggiungi straordinari, recuperi, licenze e permessi con orari e note. Con Pro le banche ore e giorni si aggiornano a ogni attività.
+                    a: Sì. Su ogni giorno aggiungi straordinari, recuperi, licenze e permessi con orari e note. Con Premium le banche ore e giorni si aggiornano a ogni attività.
                 3:
                     q: Quanto costa Turnario?
-                    a: Il calendario dei turni è gratis. Pro costa da %price% al mese, con %days% giorni di prova.
+                    a: Il calendario dei turni è gratis. Premium costa da %price% al mese, con %days% giorni di prova.
 
 consent:
     title: Cookie e servizi esterni
