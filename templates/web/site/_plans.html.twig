@@ -4,7 +4,7 @@
         {% set best = plan.code == 'yearly' %}
         <li class="plan{% if best %} plan--best{% endif %}">
             {% if best %}<span class="plan__ribbon">{{ 'site.plans.best'|trans({}, 'web', locale) }}</span>{% endif %}
-            <h3 class="plan__name">{{ ('site.plans.' ~ plan.code ~ '.name')|trans({}, 'web', locale) }}</h3>
+            <{{ planHeading|default('h3') }} class="plan__name">{{ ('site.plans.' ~ plan.code ~ '.name')|trans({}, 'web', locale) }}</{{ planHeading|default('h3') }}>
             <p class="plan__price">{{ price(plan.amount, locale) }} <small>{{ ('site.plans.' ~ plan.code ~ '.per')|trans({}, 'web', locale) }}</small></p>
             {% if plan.amount < plan.standardAmount %}<p class="plan__meta"><span class="strike">{{ price(plan.standardAmount, locale) }}</span></p>{% endif %}
             {% if plan.code == 'yearly' %}

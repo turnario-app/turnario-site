@@ -84,6 +84,9 @@ badges:
     google: 'Google Play and the Google Play logo are trademarks of Google LLC.'
 
 site:
+    badge:
+        soon: Coming soon
+        new: New
     nav:
         label: Main menu
         menu: Open the menu
@@ -113,6 +116,7 @@ site:
         vvf: Fire Brigade
         cc: Carabinieri
         ts: Healthcare
+        gdf: Guardia di Finanza
     slot:
         morning: { name: Morning, letter: M }
         afternoon: { name: Afternoon, letter: A }
@@ -136,7 +140,7 @@ site:
         notify_me: Tell me at launch
     home:
         title: Turnario, your shift calendar
-        description: Turnario works out the shifts of your rota and keeps count of leave, permits, overtime and hour banks. For the Police, Fire Brigade, Carabinieri and Healthcare, on iPhone, Android and the web.
+        description: "Turnario works out your shifts and keeps count of leave and overtime. For Police, Fire Brigade, Carabinieri and Healthcare. On iPhone, Android and web."
         eyebrow: For shift workers
         headline: Your <strong>shifts</strong>, <strong>leave</strong> and <strong>hours</strong> in one calendar.
         intro: Pick your rota and Turnario draws your shifts for the whole year. Mark leave, permits and overtime, and always know how many days and hours you have left.
@@ -240,7 +244,7 @@ site:
                 3: Marketing emails only with your consent
     features_page:
         title: Turnario features
-        description: Shift calendar, leave and permits, activity types, hour and day banks, reports and CSV export, estimate in euros of your activities, apps for iPhone, Android and the web.
+        description: "Shift calendar, leave and permits, hour banks, reports and CSV export, estimate in euros of your activities. Apps for iPhone, Android and web."
         headline: Your whole service, <strong>day by day</strong>.
         intro: The shift calendar is free forever. Pro adds the diary, your own activity types, hour and day banks, reports and an estimate in euros of overtime and activities.
         cta:
@@ -268,12 +272,12 @@ site:
             cta: Get Pro for life
     pricing:
         title: Turnario pricing
-        description: The shift calendar is free. Turnario Pro starts at %price% a month.
+        description: "The shift calendar is free. Turnario Pro starts at %price% a month, with a free trial. Compare the Basic and Pro plans."
         headline: <strong>Simple</strong> pricing.
         intro: Basic is free and stays free. Pro unlocks everything, with a %days%-day trial on the monthly and yearly plans.
         loyal:
             title: Coming from the old Turnario apps?
-            body: "Import your data or use an invite code: the first year of yearly Pro at %first_year% (then %yearly%) and, for %days% days, Pro forever at %lifetime%."
+            body: "Import your data or use an invite code: the first year of yearly Pro at %first_year% (then %yearly%)."
         group:
             title: A union or an association?
             body: "From %members% members up, each one gets yearly Pro at %price% with the code of the group. Write to us from the Support page."
@@ -345,6 +349,7 @@ site:
             vvf: Fire Brigade
             cc: Carabinieri
             ts: Healthcare
+            gdf: Guardia di Finanza
             other: Other
         price:
             'yes': 'Yes'
@@ -406,8 +411,8 @@ site:
             body: The shift calendar is free. Try Pro free for %days% days, then decide whether to keep it.
         ps:
             link: State Police shifts
-            title: State Police shifts, the calendar for five, four and three-day cycles | Turnario
-            description: The shift calendar for the Italian State Police with five, four and three-day cycles and continuous patterns. Track leave, rest days, time off in lieu and overtime. On iPhone, Android and the web.
+            title: State Police shifts - calendar and rotas | Turnario
+            description: "The shift calendar for the Italian State Police: five, four and three-day cycles. Track rest days and overtime. On iPhone, Android and web."
             eyebrow: For the State Police
             headline: Your <strong>police shifts</strong>, always in your pocket.
             intro: Pick your pattern and Turnario draws your duty for the whole year, with holidays, rest days and post-night days. Track leave, time off in lieu and overtime and always know what you have left.
@@ -439,8 +444,8 @@ site:
                     a: The shift calendar is free. Pro costs from %price% a month, with a %days%-day trial.
         vvf:
             link: Fire Brigade shifts
-            title: Fire Brigade shifts, the calendar for sections A, B, C and D | Turnario
-            description: The shift calendar for the Italian Fire Brigade with day, night, post-night and rest, sections A, B, C and D and the 24-hour shift. Track overtime and wildfire duty. On iPhone, Android and the web.
+            title: Fire Brigade shifts - calendar for sections A-D | Turnario
+            description: "The shift calendar for the Italian Fire Brigade: sections A-D, the 24-hour shift, post-night. Track overtime and wildfire duty. On iPhone, Android and web."
             eyebrow: For the Fire Brigade
             headline: Your <strong>firefighter shifts</strong>, section by section.
             intro: Pick your section and Turnario works out day, night, post-night and rest for the whole year. Track overtime, wildfire duty and leave and keep count of your hours.
@@ -472,8 +477,8 @@ site:
                     a: The shift calendar is free. Pro costs from %price% a month, with a %days%-day trial.
         cc:
             link: Carabinieri shifts
-            title: Carabinieri shifts, the calendar for even and odd five-day cycles | Turnario
-            description: The shift calendar for the Carabinieri with even and odd five-day cycles, four and three-day cycles. Track leave, rest days, time off in lieu and overtime. On iPhone, Android and the web.
+            title: Carabinieri shifts - calendar for even and odd cycles | Turnario
+            description: "The shift calendar for the Carabinieri: even and odd five-day cycles, four and three-day. Track leave and overtime. On iPhone, Android and web."
             eyebrow: For the Carabinieri
             headline: Your <strong>Carabinieri shifts</strong>, day by day.
             intro: Pick your pattern and Turnario draws your duty for the whole year, with holidays and rest days. Track leave, time off in lieu and overtime and always know what you have left.
@@ -505,8 +510,8 @@ site:
                     a: The shift calendar is free. Pro costs from %price% a month, with a %days%-day trial.
         ts:
             link: Nurse and healthcare shifts
-            title: Nurse and care worker shifts, the hospital shift calendar | Turnario
-            description: The shift calendar for nurses, care workers and healthcare staff with the five-day cycle, morning, afternoon, night and post-night. Track leave, nights and overtime. On iPhone, Android and the web.
+            title: Nurse and care worker shifts - hospital calendar | Turnario
+            description: "The shift calendar for nurses and care workers: morning, afternoon, night and post-night. Track leave and overtime. On iPhone, Android and web."
             eyebrow: For nurses and healthcare staff
             headline: Your <strong>ward shifts</strong>, always under control.
             intro: Pick your pattern and Turnario works out mornings, afternoons and nights for the whole year, with holidays. Track leave, shift swaps and overtime and keep count of your hours.
@@ -533,6 +538,39 @@ site:
                 2:
                     q: Does it work for care workers, midwives and technicians too?
                     a: Yes. Turnario is for anyone working shifts in healthcare. Pick the pattern, track leave, swaps and overtime and keep count of your hours.
+                3:
+                    q: How much does Turnario cost?
+                    a: The shift calendar is free. Pro costs from %price% a month, with a %days%-day trial.
+        gdf:
+            link: Guardia di Finanza shifts
+            title: Guardia di Finanza shifts - calendar and rotas | Turnario
+            description: "The shift calendar for the Guardia di Finanza: five, four and three-day cycles. Track leave, rest days and overtime. On iPhone, Android and web."
+            eyebrow: For the Guardia di Finanza
+            headline: Your <strong>Guardia di Finanza shifts</strong>, always in your pocket.
+            intro: Pick your pattern and Turnario draws your duty for the whole year, with holidays, rest days and post-night days. Track leave, time off in lieu and overtime and always know what you have left.
+            patterns:
+                title: Guardia di Finanza shift patterns, ready to use
+                body: The patterns most used in units are already in the app. If yours is different you create it, with its sequence and start day.
+                items:
+                    1: Five-day cycle, evening, afternoon, morning, night and rest
+                    2: Four and three-day cycles
+                    3: Continuous morning and afternoon, weekly and alternating
+                    4: Pattern changes over time, history kept
+            needs:
+                title: Keep count of your duty
+                body: Each day shows the shift and what happened. Hour and day banks update on their own.
+                items:
+                    1: Leave, rest days and time off in lieu
+                    2: Overtime with times and duration
+                    3: Hour and day banks, year by year
+                    4: Monthly CSV report, handy to check your payslip
+            faq:
+                1:
+                    q: Is the five-day cycle there for the Guardia di Finanza?
+                    a: Yes. The five-day cycle (evening, afternoon, morning, night, rest) is ready, along with the four and three-day cycles and the continuous ones. Pick the start day and the calendar fills itself.
+                2:
+                    q: Can I track overtime and time off in lieu?
+                    a: Yes. On each day add overtime, time off in lieu, leave and permits with times and notes. With Pro the hour and day banks update with every activity.
                 3:
                     q: How much does Turnario cost?
                     a: The shift calendar is free. Pro costs from %price% a month, with a %days%-day trial.

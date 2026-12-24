@@ -5,6 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="turnario-corps" content="{{ corpsStatus }}">
     {% block robots %}<meta name="robots" content="noindex">{% endblock %}
     <meta name="theme-color" content="#455a64">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -20,6 +21,7 @@
         body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.45 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
         a { color: var(--tint); text-decoration: none; }
         a:hover { text-decoration: underline; }
+        main p a:not(.button):not(.badge) { text-decoration: underline; text-underline-offset: 2px; }
         :focus-visible { outline: 3px solid color-mix(in srgb, var(--tint) 55%, transparent); outline-offset: 2px; border-radius: 6px; }
         .skip { position: absolute; left: -9999px; }
         .skip:focus { left: 16px; top: 8px; z-index: 20; padding: 8px 12px; background: var(--card); border-radius: 8px; }
@@ -61,9 +63,9 @@
         button.danger { background: var(--danger); color: #fff; }
         button:hover, a.button:hover { opacity: .9; text-decoration: none; }
         button:active, a.button:active { transform: scale(.97); }
-        a.button--secondary { background: color-mix(in srgb, var(--tint) 14%, transparent); color: var(--tint); }
+        a.button--secondary { background: color-mix(in srgb, var(--tint) 14%, transparent); color: color-mix(in srgb, var(--tint) 75%, var(--text)); }
         /* Badges: 48px high (App Store minimum 40, Google Play 28 and not smaller than the other badge), 16px around each (clear space is a quarter of the height). */
-        .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 24px 0 0; }
+        .badges { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; margin: 24px 0 0; }
         .badges .badge { display: block; line-height: 0; }
         .store-link { font-weight: 600; }
         .badges img { display: block; height: 48px; width: auto; }
@@ -147,7 +149,7 @@
             <h2>{{ 'site.footer.corps'|trans({}, 'web', lang) }}</h2>
             <ul>
                 {% for landing in enum_cases('App\\Enum\\CorpsLandingEnum') %}
-                    <li><a href="{{ path('web_corps', {slug: landing.value}) }}">{{ ('site.corps_page.' ~ landing.app.value|lower ~ '.link')|trans({}, 'web', lang) }}</a></li>
+                    <li><a href="{{ path('web_corps', {slug: landing.value}) }}">{{ ('site.corps_page.' ~ landing.app.value|lower ~ '.link')|trans({}, 'web', lang) }}{% include 'web/site/_corps_badge.html.twig' with {code: landing.app.value, locale: lang} %}</a></li>
                 {% endfor %}
             </ul>
         </div>

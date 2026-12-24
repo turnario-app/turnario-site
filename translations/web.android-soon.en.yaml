@@ -3,14 +3,14 @@ site:
     download:
         body: 'Turnario is on iPhone and the web, with the same account and the same data.'
     home:
-        description: 'Turnario works out the shifts of your rota and keeps count of leave, permits, overtime and hour banks. For the Police, Fire Brigade, Carabinieri and Healthcare, on iPhone and the web, Android coming soon.'
+        description: "Turnario works out your shifts and keeps count of leave and overtime. For Police, Fire Brigade, Carabinieri and Healthcare. On iPhone and web, Android soon."
     features:
         devices:
             body: 'The same account on iPhone and the browser, Android coming soon. What you mark on one device you find on the others.'
             points:
                 1: 'iPhone app (Android coming soon)'
     features_page:
-        description: 'Shift calendar, leave and permits, activity types, hour and day banks, reports and CSV export, estimate in euros of your activities, apps for iPhone and the web, Android coming soon.'
+        description: "Shift calendar, leave and permits, hour banks, reports and CSV export, estimate in euros of your activities. Apps for iPhone and web, Android soon."
     pricing:
         compare:
             devices: 'Apps for iPhone and the web, Android coming soon'
@@ -19,10 +19,12 @@ site:
             a: 'Yes. Sign in with the same account on the iPhone app and the web app (Android coming soon) and you find the same data everywhere.'
     corps_page:
         ps:
-            description: 'The shift calendar for the Italian State Police with five, four and three-day cycles and continuous patterns. Track leave, rest days, time off in lieu and overtime. On iPhone and the web, Android coming soon.'
+            description: "The shift calendar for the Italian State Police: five, four and three-day cycles. Track rest days and overtime. On iPhone and web, Android soon."
         vvf:
-            description: 'The shift calendar for the Italian Fire Brigade with day, night, post-night and rest, sections A, B, C and D and the 24-hour shift. Track overtime and wildfire duty. On iPhone and the web, Android coming soon.'
+            description: "The shift calendar for the Italian Fire Brigade: sections A-D, the 24-hour shift, post-night. Track overtime and wildfire duty. On iPhone and web, Android soon."
         cc:
-            description: 'The shift calendar for the Carabinieri with even and odd five-day cycles, four and three-day cycles. Track leave, rest days, time off in lieu and overtime. On iPhone and the web, Android coming soon.'
+            description: "The shift calendar for the Carabinieri: even and odd five-day cycles, four and three-day. Track leave and overtime. On iPhone and web, Android soon."
         ts:
-            description: 'The shift calendar for nurses, care workers and healthcare staff with the five-day cycle, morning, afternoon, night and post-night. Track leave, nights and overtime. On iPhone and the web, Android coming soon.'
+            description: "The shift calendar for nurses and care workers: morning, afternoon, night and post-night. Track leave and overtime. On iPhone and web, Android soon."
+        gdf:
+            description: "The shift calendar for the Guardia di Finanza: five, four and three-day cycles. Track leave, rest days and overtime. On iPhone and web, Android soon."

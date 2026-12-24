@@ -21,11 +21,11 @@
 {% endblock %}
 
 {% block content %}
-<div class="corps-page" style="--corps-light: {{ landing.tint }}; --corps-dark: {{ landing.darkTint }}">
+<div class="corps-page" style="--corps-light: {{ landing.app.value == 'GDF' ? '#7f5f00' : landing.tint }}; --corps-dark: {{ landing.darkTint }}">
     <section class="hero">
         <div class="wrap hero__grid">
             <div class="reveal">
-                <p class="eyebrow">{{ (prefix ~ '.eyebrow')|trans({}, 'web', locale) }}</p>
+                <p class="eyebrow">{{ (prefix ~ '.eyebrow')|trans({}, 'web', locale) }}{% include 'web/site/_corps_badge.html.twig' with {code: landing.app.value} %}</p>
                 <h1>{{ (prefix ~ '.headline')|trans({}, 'web', locale)|raw }}</h1>
                 <p class="lead">{{ (prefix ~ '.intro')|trans({}, 'web', locale) }}</p>
                 {% include 'web/site/_download.html.twig' %}
