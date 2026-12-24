@@ -1,4 +1,4 @@
-{# Six features with the plan that includes them. The Pro ones are the FeatureEnum cases, the same list that GET /api/plans gives the apps. #}
+{# Six features with the plan that includes them. The Premium ones are the FeatureEnum cases, the same list that GET /api/plans gives the apps. #}
 {% set icons = {
     calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>',
     diary: '<path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 15h4"/>',
@@ -19,7 +19,7 @@
     {% for item in items %}
         <li class="feature">
             <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{ icons[item.key]|raw }}</svg></span>
-            <h3>{{ ('site.features.' ~ item.key ~ '.title')|trans({}, 'web', locale) }} <span class="tag{% if item.pro %} tag--pro{% endif %}">{{ item.pro ? 'Pro' : 'Basic' }}</span></h3>
+            <h3>{{ ('site.features.' ~ item.key ~ '.title')|trans({}, 'web', locale) }} <span class="tag{% if item.pro %} tag--pro{% endif %}">{{ item.pro ? 'Premium' : 'Basic' }}</span></h3>
             <p>{{ ('site.features.' ~ item.key ~ '.body')|trans({}, 'web', locale) }}</p>
         </li>
     {% endfor %}

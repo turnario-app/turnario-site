@@ -144,7 +144,7 @@ site:
         eyebrow: For shift workers
         headline: Your <strong>shifts</strong>, <strong>leave</strong> and <strong>hours</strong> in one calendar.
         intro: Pick your rota and Turnario draws your shifts for the whole year. Mark leave, permits and overtime, and always know how many days and hours you have left.
-        price_note: The shift calendar is free. Pro starts at %price% a month, with a %days%-day trial.
+        price_note: The shift calendar is free. Premium starts at %price% a month, with a %days%-day trial.
         corps:
             title: Made for your job
             body: The most common rotas of every corps are ready, with public holidays. If yours is different, you create it.
@@ -175,9 +175,9 @@ site:
             title: Everything you need, nothing more
             more: See all features
         prices:
-            title: Free for shifts, Pro for everything else
-            body: Try Pro with no commitment and pick the plan you prefer.
-            more: Compare Basic and Pro
+            title: Free for shifts, Premium for everything else
+            body: Try Premium with no commitment and pick the plan you prefer.
+            more: Compare Basic and Premium
     features:
         calendar:
             title: Shift calendar
@@ -230,7 +230,7 @@ site:
                 3: Sign in with email, Apple or Google
         import:
             title: From the old Turnario apps
-            body: If you used the old Turnario apps on iPhone you bring your data with you, and pay a reduced price for Pro.
+            body: If you used the old Turnario apps on iPhone you bring your data with you, and pay a reduced price for Premium.
             points:
                 1: Import of days, activities and types
                 2: Reduced prices for those coming from the old apps
@@ -246,10 +246,10 @@ site:
         title: Turnario features
         description: "Shift calendar, leave and permits, hour banks, reports and CSV export, estimate in euros of your activities. Apps for iPhone, Android and web."
         headline: Your whole service, <strong>day by day</strong>.
-        intro: The shift calendar is free forever. Pro adds the diary, your own activity types, hour and day banks, reports and an estimate in euros of overtime and activities.
+        intro: The shift calendar is free forever. Premium adds the diary, your own activity types, hour and day banks, reports and an estimate in euros of overtime and activities.
         cta:
-            title: Try Pro for free
-            body: Pro starts at %price% a month and you can try it without paying anything.
+            title: Try Premium for free
+            body: Premium starts at %price% a month and you can try it without paying anything.
             button: See pricing
     plans:
         best: Best value
@@ -258,32 +258,32 @@ site:
             name: Monthly
             per: a month
             note: Renews every month, cancel any time.
-            cta: Try Pro monthly
+            cta: Try Premium monthly
         yearly:
             name: Yearly
             per: a year
             note: Renews every year, cancel any time.
             equivalent: Just %price% a month, save %saving%%
-            cta: Try Pro yearly
+            cta: Try Premium yearly
         lifetime:
             name: Lifetime
             per: once
-            note: One payment, Pro forever. On sale for a limited time only.
-            cta: Get Pro for life
+            note: One payment, Premium forever. On sale for a limited time only.
+            cta: Get Premium for life
     pricing:
         title: Turnario pricing
-        description: "The shift calendar is free. Turnario Pro starts at %price% a month, with a free trial. Compare the Basic and Pro plans."
+        description: "The shift calendar is free. Turnario Premium starts at %price% a month, with a free trial. Compare the Basic and Premium plans."
         headline: <strong>Simple</strong> pricing.
-        intro: Basic is free and stays free. Pro unlocks everything, with a %days%-day trial on the monthly and yearly plans.
+        intro: Basic is free and stays free. Premium unlocks everything, with a %days%-day trial on the monthly and yearly plans.
         loyal:
             title: Coming from the old Turnario apps?
-            body: "Import your data or use an invite code: the first year of yearly Pro at %first_year% (then %yearly%)."
+            body: "Import your data or use an invite code: the first year of yearly Premium at %first_year% (then %yearly%)."
         group:
             title: A union or an association?
-            body: "From %members% members up, each one gets yearly Pro at %price% with the code of the group. Write to us from the Support page."
+            body: "From %members% members up, each one gets yearly Premium at %price% with the code of the group. Write to us from the Support page."
         compare:
-            title: Basic and Pro compared
-            body: With Basic you always have your shifts. Pro adds everything you need to keep count.
+            title: Basic and Premium compared
+            body: With Basic you always have your shifts. Premium adds everything you need to keep count.
             feature: Feature
             included: Included
             excluded: Not included
@@ -305,7 +305,7 @@ site:
         title: Frequently asked questions
         free:
             q: Is Turnario free?
-            a: Yes. The shift calendar, the rotas, public holidays and the apps on every device are free. Pro adds the activity diary, personal types, hour and day banks, reports and an estimate in euros of overtime and activities.
+            a: Yes. The shift calendar, the rotas, public holidays and the apps on every device are free. Premium adds the activity diary, personal types, hour and day banks, reports and an estimate in euros of overtime and activities.
         pattern:
             q: My rota is not there, what do I do?
             a: You can create a personal rota with the sequence of your shifts and its start day. The calendar updates by itself.
@@ -314,13 +314,13 @@ site:
             a: Yes. Sign in with the same account on the iPhone app, the Android app and the web app and you find the same data everywhere.
         import:
             q: I used the old Turnario apps, do I lose my data?
-            a: No. The new iPhone app imports the data of the old Turnario apps, and those who import pay a reduced price for Pro. Those who cannot import can get the same prices with an invite code.
+            a: No. The new iPhone app imports the data of the old Turnario apps, and those who import pay a reduced price for Premium. Those who cannot import can get the same prices with an invite code.
         trial:
             q: How does the free trial work?
             a: The monthly and yearly plans start with a %days%-day trial. If you cancel before it ends you pay nothing.
         cancel:
             q: How do I cancel my subscription?
-            a: From the Subscription page of the app, whenever you want. Pro stays active until the end of the period already paid.
+            a: From the Subscription page of the app, whenever you want. Premium stays active until the end of the period already paid.
         payment:
             q: How can I pay?
             a: By card, through Stripe, our payment provider. Your card details are handled by Stripe, not by us.
@@ -361,7 +361,7 @@ site:
             corps: Which corps do you work in?
             other_corps: If you picked "Other", which one? (optional)
             other_corps_hint: E.g. Financial Police, Local Police
-            price: Would you pay %price% a year for Turnario Pro? (optional)
+            price: Would you pay %price% a year for Turnario Premium? (optional)
             price_note: The shift calendar stays free. Your answer helps us set the price and does not commit you.
             consent: I agree to receive one email from Turnario when the app launches and to the processing of my address for this purpose only, as explained in the <a href="%privacy%">privacy notice</a>.
             button: Put me on the list
@@ -408,7 +408,7 @@ site:
         faq_title: Frequent questions from the %corps%
         download:
             title: Get Turnario
-            body: The shift calendar is free. Try Pro free for %days% days, then decide whether to keep it.
+            body: The shift calendar is free. Try Premium free for %days% days, then decide whether to keep it.
         ps:
             link: State Police shifts
             title: State Police shifts - calendar and rotas | Turnario
@@ -438,10 +438,10 @@ site:
                     a: Yes. The five-day cycle (evening, afternoon, morning, night, rest) is ready, along with the four and three-day cycles and the continuous ones. Pick the start day and the calendar fills itself.
                 2:
                     q: Can I track overtime and time off in lieu?
-                    a: Yes. On each day add overtime, time off in lieu, leave and permits with times and notes. With Pro the hour and day banks update with every activity.
+                    a: Yes. On each day add overtime, time off in lieu, leave and permits with times and notes. With Premium the hour and day banks update with every activity.
                 3:
                     q: How much does Turnario cost?
-                    a: The shift calendar is free. Pro costs from %price% a month, with a %days%-day trial.
+                    a: The shift calendar is free. Premium costs from %price% a month, with a %days%-day trial.
         vvf:
             link: Fire Brigade shifts
             title: Fire Brigade shifts - calendar for sections A-D | Turnario
@@ -471,10 +471,10 @@ site:
                     a: Yes. Sections A, B, C and D are ready, alone or in pairs, along with the day, night, post-night and rest cycle and the 24-hour shift.
                 2:
                     q: Can I track overtime and wildfire duty?
-                    a: Yes. On each day add overtime, wildfire duty, leave and time off in lieu with times and notes. With Pro the hour bank updates with every activity.
+                    a: Yes. On each day add overtime, wildfire duty, leave and time off in lieu with times and notes. With Premium the hour bank updates with every activity.
                 3:
                     q: How much does Turnario cost?
-                    a: The shift calendar is free. Pro costs from %price% a month, with a %days%-day trial.
+                    a: The shift calendar is free. Premium costs from %price% a month, with a %days%-day trial.
         cc:
             link: Carabinieri shifts
             title: Carabinieri shifts - calendar for even and odd cycles | Turnario
@@ -504,10 +504,10 @@ site:
                     a: Yes. The five-day cycle is ready on both even and odd days, along with the four and three-day cycles and the continuous one. Pick the start day and the calendar fills itself.
                 2:
                     q: Can I track leave and overtime?
-                    a: Yes. On each day add leave, time off in lieu, overtime and permits with times and notes. With Pro the hour and day banks update with every activity.
+                    a: Yes. On each day add leave, time off in lieu, overtime and permits with times and notes. With Premium the hour and day banks update with every activity.
                 3:
                     q: How much does Turnario cost?
-                    a: The shift calendar is free. Pro costs from %price% a month, with a %days%-day trial.
+                    a: The shift calendar is free. Premium costs from %price% a month, with a %days%-day trial.
         ts:
             link: Nurse and healthcare shifts
             title: Nurse and care worker shifts - hospital calendar | Turnario
@@ -540,7 +540,7 @@ site:
                     a: Yes. Turnario is for anyone working shifts in healthcare. Pick the pattern, track leave, swaps and overtime and keep count of your hours.
                 3:
                     q: How much does Turnario cost?
-                    a: The shift calendar is free. Pro costs from %price% a month, with a %days%-day trial.
+                    a: The shift calendar is free. Premium costs from %price% a month, with a %days%-day trial.
         gdf:
             link: Guardia di Finanza shifts
             title: Guardia di Finanza shifts - calendar and rotas | Turnario
@@ -570,10 +570,10 @@ site:
                     a: Yes. The five-day cycle (evening, afternoon, morning, night, rest) is ready, along with the four and three-day cycles and the continuous ones. Pick the start day and the calendar fills itself.
                 2:
                     q: Can I track overtime and time off in lieu?
-                    a: Yes. On each day add overtime, time off in lieu, leave and permits with times and notes. With Pro the hour and day banks update with every activity.
+                    a: Yes. On each day add overtime, time off in lieu, leave and permits with times and notes. With Premium the hour and day banks update with every activity.
                 3:
                     q: How much does Turnario cost?
-                    a: The shift calendar is free. Pro costs from %price% a month, with a %days%-day trial.
+                    a: The shift calendar is free. Premium costs from %price% a month, with a %days%-day trial.
 
 consent:
     title: Cookies and external services
