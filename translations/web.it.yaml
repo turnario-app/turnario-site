@@ -84,6 +84,7 @@ badges:
     google: 'Google Play e il logo di Google Play sono marchi di Google LLC.'
 
 site:
+    premium_key: Incluso in Premium
     badge:
         soon: In arrivo
         new: Nuovo
@@ -300,7 +301,7 @@ site:
         contact:
             title: Non hai trovato la risposta?
             body: Scrivici e ti rispondiamo il prima possibile.
-            delete: Vuoi eliminare il tuo account?
+            button: Scrivici
     faq:
         title: Domande frequenti
         free:

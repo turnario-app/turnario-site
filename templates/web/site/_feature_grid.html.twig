@@ -19,8 +19,9 @@
     {% for item in items %}
         <li class="feature">
             <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{ icons[item.key]|raw }}</svg></span>
-            <h3>{{ ('site.features.' ~ item.key ~ '.title')|trans({}, 'web', locale) }} <span class="tag{% if item.pro %} tag--pro{% endif %}">{{ item.pro ? 'Premium' : 'Basic' }}</span></h3>
+            <h3>{{ ('site.features.' ~ item.key ~ '.title')|trans({}, 'web', locale) }} {% if item.pro %}{% include 'web/site/_crown.html.twig' %}{% endif %}</h3>
             <p>{{ ('site.features.' ~ item.key ~ '.body')|trans({}, 'web', locale) }}</p>
         </li>
     {% endfor %}
 </ul>
+<p class="crown-key">{% include 'web/site/_crown.html.twig' %} {{ 'site.premium_key'|trans({}, 'web', locale) }}</p>
