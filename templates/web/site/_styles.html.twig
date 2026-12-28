@@ -152,6 +152,11 @@
     .cta .badges, .cta .actions { justify-content: center; }
     .cta .store-link, .cta .trademarks { color: rgba(255, 255, 255, .85); }
     .cta a.button { background: #fff; color: var(--tint); }
+    /* In the dark theme the tints are light: darken them where white text or a white button sits on them. */
+    @media (prefers-color-scheme: dark) {
+        .cta { background: linear-gradient(135deg, color-mix(in srgb, var(--tint) 45%, #000), color-mix(in srgb, var(--tint) 25%, #000)); }
+        .cta a.button { color: color-mix(in srgb, var(--tint) 45%, #000); }
+    }
     .cta a.button--secondary { background: rgba(255, 255, 255, .16); color: #fff; }
     .cta .soon { background: rgba(255, 255, 255, .16); color: #fff; }
     .contact { text-align: center; margin-top: 32px; }

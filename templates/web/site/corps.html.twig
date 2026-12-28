@@ -4,6 +4,7 @@
 {% set prefix = landing.translationPrefix %}
 {% set corpsName = ('app.' ~ landing.app.value)|trans({}, 'enums', locale) %}
 
+{% block download_href %}#scarica{% endblock %}
 {% block title %}{{ (prefix ~ '.title')|trans({}, 'web', locale) }}{% endblock %}
 {% block description %}{{ (prefix ~ '.description')|trans({}, 'web', locale) }}{% endblock %}
 
