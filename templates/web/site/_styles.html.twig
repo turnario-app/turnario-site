@@ -104,11 +104,11 @@
     .tag--pro { background: color-mix(in srgb, var(--pro) 16%, transparent); color: var(--pro); }
     .tag--new { background: var(--tint); color: var(--bg); }
     .demo input:checked + label.chip .tag { background: #fff; color: #1d1d1f; }
-    .crown { display: inline-grid; place-items: center; vertical-align: middle; width: 24px; height: 24px; margin-left: 4px; border-radius: 50%; background: #f9c846; }
-    .crown svg { width: 15px; height: 15px; fill: #000; }
+    .crown { display: inline-grid; place-items: center; overflow: hidden; vertical-align: calc(.36em - 12px); width: 24px; height: 24px; margin-left: 4px; border-radius: 50%; background: #f9c846; }
+    .crown svg { width: 18px; height: 18px; color: #000; fill: currentColor; }
     .crown-key { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; font-size: 14px; color: var(--muted); }
     .crown-key .crown { width: 20px; height: 20px; margin: 0; }
-    .crown-key .crown svg { width: 13px; height: 13px; }
+    .crown-key .crown svg { width: 15px; height: 15px; }
 
     /* Feature page: one row per feature, text and checklist. */
     .rows { display: grid; gap: 16px; }
