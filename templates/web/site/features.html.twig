@@ -10,6 +10,7 @@
                 <p class="eyebrow">{{ 'site.nav.features'|trans({}, 'web', locale) }}</p>
                 <h1>{{ 'site.features_page.headline'|trans({}, 'web', locale)|raw }}</h1>
                 <p class="lead">{{ 'site.features_page.intro'|trans({}, 'web', locale) }}</p>
+                <p class="crown-key">{% include 'web/site/_crown.html.twig' %} {{ 'site.premium_key'|trans({}, 'web', locale) }}</p>
             </div>
             <div class="rows">
                 {% for row in [
@@ -25,7 +26,7 @@
                 ] %}
                     <article class="row" id="{{ row.key|replace({'_': '-'}) }}">
                         <div>
-                            <h2>{{ ('site.features.' ~ row.key ~ '.title')|trans({}, 'web', locale) }} <span class="tag{% if row.pro %} tag--pro{% endif %}">{{ row.pro ? 'Premium' : 'Basic' }}</span></h2>
+                            <h2>{{ ('site.features.' ~ row.key ~ '.title')|trans({}, 'web', locale) }} {% if row.pro %}{% include 'web/site/_crown.html.twig' %}{% endif %}</h2>
                             <p>{{ ('site.features.' ~ row.key ~ '.body')|trans({}, 'web', locale) }}</p>
                         </div>
                         <ul>

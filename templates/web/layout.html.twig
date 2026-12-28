@@ -44,7 +44,12 @@
         .menu summary svg { width: 22px; height: 22px; }
         .menu[open] summary { background: var(--fill); }
         .menu ul { position: absolute; right: 0; top: 46px; min-width: 220px; margin: 0; padding: 6px; list-style: none; background: var(--card); border-radius: 14px; box-shadow: var(--shadow), 0 0 0 1px var(--border); animation: rise .25s var(--ease); }
-        @media (min-width: 820px) { .nav__links { display: flex; } .menu { display: none; } }
+        @media (min-width: 820px) { .nav__links { display: flex; } .menu:not(.menu--lang) { display: none; } }
+        .menu--lang summary { display: flex; gap: 5px; width: auto; min-width: 40px; padding: 0 8px; font-size: 14px; font-weight: 600; }
+        .menu--lang summary svg { width: 18px; height: 18px; }
+        .menu--lang ul { min-width: 150px; }
+        .menu--lang a[aria-current] { color: var(--tint); font-weight: 600; }
+        @media (max-width: 380px) { .menu--lang summary span { display: none; } .nav { gap: 0; } }
         main { max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; }
         main > .card { animation: rise .5s var(--ease) backwards; }
         .card { background: var(--card); border-radius: 20px; padding: 28px 24px; box-shadow: var(--shadow); }
@@ -79,6 +84,8 @@
         .foot h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
         .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
         .foot ul a { color: var(--text); font-size: 15px; }
+        .foot .foot__soon { margin: 18px 0 8px; font-size: 13px; color: var(--muted); }
+        .foot .foot__soon + ul a { color: var(--muted); }
         .foot__legal { grid-column: 1 / -1; margin: 0; padding-top: 20px; border-top: 1px solid var(--border); }
         @media (min-width: 720px) { .foot__inner { grid-template-columns: 2fr repeat(4, 1fr); } .foot__brand { grid-column: auto; } }
         button.linkish { display: inline; min-height: 0; width: auto; margin: 0; padding: 0; background: none; color: var(--text); font-size: 15px; font-weight: 400; border-radius: 0; }
@@ -117,6 +124,16 @@
                     {% if site.signInUrl %}<li><a href="{{ site.signInUrl }}">{{ 'site.nav.sign_in'|trans({}, 'web', lang) }}</a></li>{% endif %}
                 </ul>
             </details>
+            {% if alternates|default([]) %}
+                <details class="menu menu--lang">
+                    <summary aria-label="{{ lang == 'it' ? 'Lingua' : 'Language' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>{{ lang|upper }}</span></summary>
+                    <ul>
+                        {% for alt in alternates %}
+                            <li><a href="{{ alt.url }}" hreflang="{{ alt.locale }}" lang="{{ alt.locale }}"{% if alt.locale == lang %} aria-current="true"{% endif %}>{{ alt.locale == 'it' ? 'Italiano' : 'English' }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </details>
+            {% endif %}
             <a class="nav__cta" href="{% block download_href %}{{ path('web_home') }}#scarica{% endblock %}">{{ 'site.nav.download'|trans({}, 'web', lang) }}</a>
         </nav>
     </div>
@@ -135,7 +152,6 @@
                 <picture><source srcset="/images/brand/wordmark-neutro-dark.svg" media="(prefers-color-scheme: dark)"><img class="brand__logo" src="/images/brand/wordmark-neutro-light.svg" alt="Turnario" width="314" height="76"></picture>
             </a>
             <p class="muted">{{ 'site.footer.tagline'|trans({}, 'web', lang) }}</p>
-            {% for alt in alternates|default([]) %}{% if alt.locale != lang %}<p><a href="{{ alt.url }}" hreflang="{{ alt.locale }}" lang="{{ alt.locale }}">{{ alt.locale == 'it' ? 'Italiano' : 'English' }}</a></p>{% endif %}{% endfor %}
         </div>
         <div>
             <h2>{{ 'site.footer.product'|trans({}, 'web', lang) }}</h2>
@@ -148,11 +164,17 @@
         </div>
         <div>
             <h2>{{ 'site.footer.corps'|trans({}, 'web', lang) }}</h2>
-            <ul>
-                {% for landing in enum_cases('App\\Enum\\CorpsLandingEnum') %}
-                    <li><a href="{{ path('web_corps', {slug: landing.value}) }}">{{ ('site.corps_page.' ~ landing.app.value|lower ~ '.link')|trans({}, 'web', lang) }}{% include 'web/site/_corps_badge.html.twig' with {code: landing.app.value, locale: lang} %}</a></li>
-                {% endfor %}
-            </ul>
+            {% for soon in [false, true] %}
+                {% set group = enum_cases('App\\Enum\\CorpsLandingEnum')|filter(l => (corps_badge(l.app.value) == 'soon') == soon) %}
+                {% if group|length %}
+                    {% if soon %}<p class="foot__soon">{{ 'site.badge.soon'|trans({}, 'web', lang) }}</p>{% endif %}
+                    <ul>
+                        {% for landing in group %}
+                            <li><a href="{{ path('web_corps', {slug: landing.value}) }}">{{ ('site.corps_page.' ~ landing.app.value|lower ~ '.link')|trans({}, 'web', lang) }}</a></li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endfor %}
         </div>
         <div>
             <h2>{{ 'site.footer.help'|trans({}, 'web', lang) }}</h2>

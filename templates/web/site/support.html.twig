@@ -29,9 +29,9 @@
                 <h2>{{ 'site.support.contact.title'|trans({}, 'web', locale) }}</h2>
                 {% if site.supportEmail %}
                     <p class="lead">{{ 'site.support.contact.body'|trans({}, 'web', locale) }}</p>
-                    <p class="actions" style="justify-content: center"><a class="button" href="mailto:{{ site.supportEmail }}">{{ site.supportEmail }}</a></p>
+                    <p class="actions" style="justify-content: center"><a class="button" href="mailto:{{ site.supportEmail }}">{{ 'site.support.contact.button'|trans({}, 'web', locale) }}</a></p>
+                    <p class="muted contact__address">{{ site.supportEmail }}</p>
                 {% endif %}
-                <p class="muted">{{ 'site.support.contact.delete'|trans({}, 'web', locale) }} <a href="{{ path('web_delete_account') }}">{{ 'site.footer.delete_account'|trans({}, 'web', locale) }}</a></p>
             </div>
         </div>
     </section>
