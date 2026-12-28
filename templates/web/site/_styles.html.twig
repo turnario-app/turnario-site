@@ -105,7 +105,7 @@
     .tag--new { background: var(--tint); color: var(--bg); }
     .demo input:checked + label.chip .tag { background: #fff; color: #1d1d1f; }
     .crown { display: inline-grid; place-items: center; overflow: hidden; vertical-align: calc(.36em - 12px); width: 24px; height: 24px; margin-left: 4px; border-radius: 50%; background: #f9c846; }
-    .crown svg { width: 18px; height: 18px; color: #000; fill: currentColor; }
+    .crown svg { width: 19px; height: 19px; color: #000; fill: currentColor; }
     .crown-key { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; font-size: 14px; color: var(--muted); }
     .crown-key .crown { width: 20px; height: 20px; margin: 0; }
     .crown-key .crown svg { width: 15px; height: 15px; }
@@ -113,7 +113,8 @@
     /* Feature page: one row per feature, text and checklist. */
     .rows { display: grid; gap: 16px; }
     .row { display: grid; gap: 16px 32px; padding: 28px; border-radius: 24px; background: var(--card); box-shadow: var(--shadow); }
-    .row ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .row ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; align-content: space-between; }
+    .row > div > :last-child { margin-bottom: 0; }
     .row ul li { padding-left: 26px; position: relative; }
     .row ul li::before { content: '\2713'; position: absolute; left: 0; color: var(--tint); font-weight: 700; }
     .row p { color: var(--muted); }
