@@ -87,6 +87,8 @@
         .foot .foot__soon { margin: 18px 0 8px; font-size: 13px; color: var(--muted); }
         .foot .foot__soon + ul a { color: var(--muted); }
         .foot__legal { grid-column: 1 / -1; margin: 0; padding-top: 20px; border-top: 1px solid var(--border); }
+        .foot__legal.trademarks { font-size: 12px; }
+        .foot__legal + .foot__legal { padding-top: 0; border-top: 0; }
         @media (min-width: 720px) { .foot__inner { grid-template-columns: 2fr repeat(4, 1fr); } .foot__brand { grid-column: auto; } }
         button.linkish { display: inline; min-height: 0; width: auto; margin: 0; padding: 0; background: none; color: var(--text); font-size: 15px; font-weight: 400; border-radius: 0; }
         @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -193,9 +195,31 @@
                 {% if consent.categories %}<li><button type="button" class="linkish" data-consent-open>{{ 'consent.preferences'|trans({}, 'web', lang) }}</button></li>{% endif %}
             </ul>
         </div>
+        {# Store badges appear on several pages: their trademark notices are stated once, here. #}
+        {% set iosMark = site.iosStoreUrl and store_badge('app-store', lang) %}
+        {% set androidMark = store_badge('google-play', lang) and (site.androidStoreUrl or site.iosStoreUrl) %}
+        {% if iosMark or androidMark %}<p class="muted foot__legal trademarks">{% if iosMark %}{{ 'badges.apple'|trans({}, 'web', lang) }} {% endif %}{% if androidMark %}{{ 'badges.google'|trans({}, 'web', lang) }}{% endif %}</p>{% endif %}
         <p class="muted foot__legal">© {{ 'now'|date('Y') }} Turnario</p>
     </div>
 </footer>
+<script>
+    // The header menus are <details>: Esc and a click elsewhere close them too.
+    (function () {
+        function close(except) {
+            document.querySelectorAll('details.menu[open]').forEach(function (menu) {
+                if (menu !== except) { menu.removeAttribute('open'); }
+            });
+        }
+        document.addEventListener('keydown', function (event) {
+            if (event.key !== 'Escape') { return; }
+            var open = document.querySelector('details.menu[open] > summary');
+            if (open) { close(null); open.focus(); }
+        });
+        document.addEventListener('click', function (event) {
+            close(event.target.closest ? event.target.closest('details.menu') : null);
+        });
+    }());
+</script>
 {% if consent.categories %}{% include 'web/_consent.html.twig' %}{% endif %}
 </body>
 </html>

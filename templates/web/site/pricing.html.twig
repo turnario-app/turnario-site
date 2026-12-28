@@ -13,6 +13,8 @@
             </div>
             {% include 'web/site/_plans.html.twig' with {planHeading: 'h2'} %}
 
+            {% include 'web/_store_badges.html.twig' with {iosStoreUrl: site.iosStoreUrl, androidStoreUrl: site.androidStoreUrl} %}
+
             <div class="loyal">
                 <p><strong>{{ 'site.pricing.loyal.title'|trans({}, 'web', locale) }}</strong>
                 {{ 'site.pricing.loyal.body'|trans({

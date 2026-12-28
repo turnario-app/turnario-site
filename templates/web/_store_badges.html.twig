@@ -15,7 +15,4 @@
             <span class="badge-soon" aria-disabled="true"><img src="{{ store_badge('google-play', locale) }}" alt="{{ 'badges.android_alt'|trans({}, 'web', locale) }}" width="162" height="48"><small>{{ 'site.badge.soon'|trans({}, 'web', locale) }}</small></span>
         {% endif %}
     </p>
-    {% if iosBadge or androidBadge %}
-        <p class="muted trademarks">{% if iosBadge %}{{ 'badges.apple'|trans({}, 'web', locale) }} {% endif %}{% if androidBadge %}{{ 'badges.google'|trans({}, 'web', locale) }}{% endif %}</p>
-    {% endif %}
 {% endif %}

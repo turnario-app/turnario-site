@@ -14,7 +14,7 @@
             <p class="plan__meta">{{ ('site.plans.' ~ plan.code ~ '.note')|trans({}, 'web', locale) }}</p>
             {% if plan.trialDays > 0 %}<p class="plan__meta">{{ 'site.plans.trial'|trans({'%days%': plan.trialDays}, 'web', locale) }}</p>{% endif %}
             <span class="plan__spacer"></span>
-            {% if site.webAppUrl %}<a class="button{% if not best %} button--secondary{% endif %}" href="{{ site.signUpUrl }}">{{ ('site.plans.' ~ plan.code ~ '.cta')|trans({}, 'web', locale) }}</a>{% endif %}
+            {% if site.webAppUrl %}<a class="button{% if not best %} button--secondary{% endif %}" href="{{ site.signUpUrl }}?piano={{ plan.code }}">{{ ('site.plans.' ~ plan.code ~ '.cta')|trans({}, 'web', locale) }}</a>{% endif %}
         </li>
     {% endfor %}
 </ul>
