@@ -43,8 +43,8 @@
     {
       "value": "polizia",
       "translationPrefix": "site.corps_page.ps",
-      "tint": "#1565c0",
-      "darkTint": "#64b5f6",
+      "tint": "#005295",
+      "darkTint": "#62b0f2",
       "app": {
         "value": "PS"
       }
@@ -52,8 +52,8 @@
     {
       "value": "vigili-del-fuoco",
       "translationPrefix": "site.corps_page.vvf",
-      "tint": "#c62828",
-      "darkTint": "#ef5350",
+      "tint": "#720000",
+      "darkTint": "#ff8a80",
       "app": {
         "value": "VVF"
       }
@@ -61,8 +61,8 @@
     {
       "value": "carabinieri",
       "translationPrefix": "site.corps_page.cc",
-      "tint": "#1a237e",
-      "darkTint": "#9fa8da",
+      "tint": "#1f3a93",
+      "darkTint": "#9db1ff",
       "app": {
         "value": "CC"
       }
@@ -79,8 +79,8 @@
     {
       "value": "guardia-di-finanza",
       "translationPrefix": "site.corps_page.gdf",
-      "tint": "#a67c00",
-      "darkTint": "#ffd54f",
+      "tint": "#6b5200",
+      "darkTint": "#f9c800",
       "app": {
         "value": "GDF"
       }
